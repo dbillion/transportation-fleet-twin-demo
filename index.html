@@ -295,6 +295,118 @@ aside.right{border-left:1px solid var(--line)}
   .film-head{top:clamp(40px,7vh,64px)}
 }
 
+
+/* ---------- onboarding carousel (manual, slow, no auto-advance) ---------- */
+#splash.playing .tram-move{animation:film-tram 22s linear infinite}
+#splash.playing .bus-move{animation:film-bus 26s linear infinite}
+#splash.playing .ship-move{animation:film-ship 30s ease-in-out infinite alternate}
+#splash.playing .crane{animation:film-sway 8s ease-in-out infinite alternate}
+#splash.playing .beam{animation:none;opacity:.35}
+.route-line{stroke-dasharray:4 2.5}
+#splash.playing .route-line{animation:ob-flow 7s linear infinite}
+#splash.playing .route-line.r2{animation-delay:-2.3s}
+#splash.playing .route-line.r3{animation-delay:-4.6s}
+@keyframes ob-flow{to{stroke-dashoffset:-65}}
+.ob-top{position:absolute;top:0;left:0;right:0;z-index:6;display:flex;align-items:center;justify-content:space-between;gap:14px;
+  padding:calc(14px + env(safe-area-inset-top,0px)) 20px 10px}
+.ob-brand{font-family:var(--mono);font-size:10px;letter-spacing:.24em;color:var(--muted);margin:0;display:flex;align-items:center;gap:9px}
+.ob-brand .rec{width:8px;height:8px;border-radius:50%;background:var(--red);display:block}
+#splash.playing .ob-brand .rec{animation:film-blink 2.2s steps(2,start) infinite}
+.ob-skip{border:1px solid var(--line2);background:rgba(9,17,31,.82);color:var(--ink);font-family:var(--mono);
+  font-size:12px;letter-spacing:.14em;padding:11px 20px;border-radius:999px;min-height:44px;backdrop-filter:blur(6px)}
+.ob-skip:hover,.ob-skip:focus-visible{border-color:var(--amber);color:var(--amber);outline:none}
+.ob-skip[hidden]{visibility:hidden;display:block}
+.ob-stage{position:absolute;inset:0;z-index:5;display:grid;align-items:center;
+  padding:76px clamp(16px,6vw,84px) 132px}
+.ob-slide{display:none;max-width:640px;background:rgba(7,13,24,.78);border:1px solid var(--line2);border-radius:10px;
+  padding:clamp(22px,4vh,38px) clamp(22px,4vw,42px);backdrop-filter:blur(10px);box-shadow:0 24px 70px rgba(0,0,0,.5)}
+.ob-slide.is-active{display:block;animation:ob-in .65s cubic-bezier(.16,.8,.24,1) both}
+@keyframes ob-in{from{opacity:0;transform:translateX(26px)}to{opacity:1;transform:none}}
+.ob-kicker{font-family:var(--mono);font-size:10.5px;letter-spacing:.3em;color:var(--cyan);margin:0}
+.ob-slide h2{font-size:clamp(32px,6vw,54px);line-height:1.06;letter-spacing:.01em;margin:12px 0 0;font-weight:750}
+.ob-slide h2 span{color:var(--amber)}
+.ob-body{color:#c9d7ea;font-size:clamp(15px,2.4vw,17.5px);line-height:1.6;margin:14px 0 0;max-width:54ch}
+.ob-visual{margin-top:20px;border:1px solid var(--line);background:rgba(10,19,34,.85);border-radius:8px;padding:14px 16px}
+.ob-kpirow{display:flex;gap:12px}
+.ob-kpi{flex:1;text-align:center}
+.ob-kpi b{display:block;font-family:var(--mono);font-size:30px;line-height:1.1;font-variant-numeric:tabular-nums}
+.ob-kpi:nth-child(1) b{color:var(--cyan)}.ob-kpi:nth-child(2) b{color:var(--amber)}.ob-kpi:nth-child(3) b{color:#7ee2a8}
+.ob-kpi label{font-family:var(--mono);font-size:8.5px;letter-spacing:.2em;color:var(--muted)}
+.ob-search{display:flex;align-items:center;gap:10px;border:1px solid var(--amber);border-radius:5px;padding:11px 13px;
+  font-family:var(--mono);font-size:14px;background:#0d182b}
+.ob-search .caret{width:2px;height:17px;background:var(--amber);display:block}
+#splash.playing .ob-search .caret{animation:film-blink 1.4s steps(2,start) infinite}
+.ob-vehrow{display:flex;align-items:center;gap:11px;margin-top:12px;font-size:13.5px}
+.ob-vehrow .dot{width:10px;height:10px;border-radius:50%;background:var(--cyan);flex:none}
+#splash.playing .ob-vehrow .dot{animation:ob-pulse 2.6s ease-in-out infinite}
+@keyframes ob-pulse{0%,100%{box-shadow:0 0 0 0 rgba(63,216,236,.45)}50%{box-shadow:0 0 0 8px rgba(63,216,236,0)}}
+.ob-vehrow b{font-family:var(--mono)}
+.ob-vehrow span{color:var(--muted)}
+.ob-vehrow .follow{margin-left:auto;font-family:var(--mono);font-size:10px;letter-spacing:.12em;color:#131a29;
+  background:var(--amber);font-weight:700;padding:7px 11px;border-radius:3px;white-space:nowrap}
+.ob-alert{display:flex;gap:11px;align-items:flex-start;padding:8px 0;font-size:13.5px;line-height:1.4}
+.ob-alert+.ob-alert{border-top:1px solid #14213a}
+.ob-alert i{width:9px;height:9px;border-radius:50%;flex:none;margin-top:5px;display:block}
+.ob-alert .hi{background:var(--red)}.ob-alert .med{background:var(--amber)}
+#splash.playing .ob-alert .hi{animation:ob-pulse-red 2.6s ease-in-out infinite}
+@keyframes ob-pulse-red{0%,100%{box-shadow:0 0 0 0 rgba(255,111,97,.45)}50%{box-shadow:0 0 0 8px rgba(255,111,97,0)}}
+.ob-alert span{color:var(--muted)}
+.ob-alert time{margin-left:auto;font-family:var(--mono);font-size:11px;color:var(--faint);flex:none}
+.ob-time{display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+.ob-seg{display:flex;border:1px solid var(--line2);border-radius:5px;overflow:hidden;font-family:var(--mono);font-size:13px}
+.ob-seg span{padding:10px 16px;color:var(--muted)}
+.ob-seg span.on{background:var(--amber);color:#131a29;font-weight:700}
+#splash.playing .ob-seg span{animation:ob-speed 7.5s steps(1,end) infinite}
+#splash.playing .ob-seg span:nth-child(2){animation-delay:2.5s}
+#splash.playing .ob-seg span:nth-child(3){animation-delay:5s}
+@keyframes ob-speed{0%,33%{background:var(--amber);color:#131a29;font-weight:700}34%,100%{background:transparent;color:var(--muted);font-weight:400}}
+.ob-dusk{font-family:var(--mono);font-size:11px;letter-spacing:.14em;border:1px solid var(--line2);border-radius:999px;padding:10px 16px;color:var(--ink)}
+.ob-skybar{flex:1 1 120px;height:10px;border-radius:5px;background:linear-gradient(90deg,#f2b544,#3fd8ec 45%,#17335a 80%,#050a14)}
+.ob-points{list-style:none;margin:18px 0 0;padding:0;display:grid;gap:8px}
+.ob-points li{color:var(--muted);font-size:14px;line-height:1.45;padding-left:22px;position:relative}
+.ob-points li::before{content:"";position:absolute;left:2px;top:8px;width:8px;height:8px;border-radius:50%;background:var(--amber)}
+.ob-points b{color:var(--ink);font-weight:650}
+.ob-foot{position:absolute;left:0;right:0;bottom:0;z-index:6;display:flex;align-items:center;gap:18px;
+  padding:16px clamp(16px,5vw,56px) calc(18px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));
+  background:linear-gradient(180deg,transparent,rgba(3,7,14,.88) 38%)}
+.ob-back{flex:none;border:1px solid var(--line2);background:rgba(9,17,31,.85);color:var(--ink);font-family:var(--mono);
+  font-size:13px;letter-spacing:.12em;padding:15px 24px;border-radius:6px;min-height:56px;min-width:118px}
+.ob-back:hover:not(:disabled),.ob-back:focus-visible{border-color:var(--amber);color:var(--amber);outline:none}
+.ob-back:disabled{opacity:.32;cursor:default}
+.ob-progress{flex:1;display:flex;flex-direction:column;align-items:center;gap:9px;min-width:0}
+.ob-dots{display:flex;gap:9px}
+.ob-dot{width:34px;height:34px;display:grid;place-items:center;border-radius:50%}
+.ob-dot i{width:9px;height:9px;border-radius:50%;background:#33496e;display:block;transition:all .35s ease}
+.ob-dot[aria-current="true"] i{width:26px;border-radius:5px;background:var(--amber)}
+.ob-dot:focus-visible{outline:2px solid var(--cyan);outline-offset:1px}
+.ob-count{font-family:var(--mono);font-size:11px;letter-spacing:.22em;color:var(--muted)}
+.ob-bar{width:min(300px,100%);height:4px;background:rgba(24,39,64,.95);border-radius:2px;overflow:hidden}
+.ob-bar i{display:block;height:100%;background:linear-gradient(90deg,var(--amber),var(--cyan));border-radius:2px;transition:width .55s cubic-bezier(.16,.8,.24,1)}
+.ob-next{flex:none;background:var(--amber);color:#131a29;font-size:16.5px;font-weight:750;letter-spacing:.04em;
+  padding:16px 34px;border-radius:6px;min-height:58px;min-width:196px;box-shadow:0 10px 34px rgba(255,180,58,.28)}
+.ob-next:hover,.ob-next:focus-visible{background:#ffc45e;outline:2px solid var(--cyan);outline-offset:2px}
+@media (max-width:680px){
+  .ob-stage{padding:70px 14px 150px;align-items:start}
+  .ob-slide{padding:20px 20px 22px}
+  .ob-slide h2{font-size:31px}
+  .ob-body{font-size:14.5px;line-height:1.55}
+  .ob-visual{margin-top:15px;padding:12px 13px}
+  .ob-points{margin-top:14px}
+  .ob-points li{font-size:13px}
+  .ob-foot{gap:10px;padding-left:14px;padding-right:14px}
+  .ob-back{min-width:0;padding:14px 13px;min-height:54px}
+  .ob-next{flex:1;min-width:0;padding:15px 10px;font-size:14.5px;min-height:56px;white-space:nowrap}
+  .ob-progress{flex:none}
+  .ob-bar{display:none}
+  .ob-dots{gap:5px}
+  .ob-dot{width:19px;height:28px}
+  .ob-brand{letter-spacing:.14em}
+}
+@media (prefers-reduced-motion:reduce){
+  .ob-slide.is-active{animation:none}
+  .ob-bar i,.ob-dot i{transition:none}
+}
+
 /* ---------- Driver.js tour (inlined v1.3.1, MIT) ---------- */
 .driver-active .driver-overlay,.driver-active *{pointer-events:none}.driver-active .driver-active-element,.driver-active .driver-active-element *,.driver-popover,.driver-popover *{pointer-events:auto}@keyframes animate-fade-in{0%{opacity:0}to{opacity:1}}.driver-fade .driver-overlay{animation:animate-fade-in .2s ease-in-out}.driver-fade .driver-popover{animation:animate-fade-in .2s}.driver-popover{all:unset;box-sizing:border-box;color:#2d2d2d;margin:0;padding:15px;border-radius:5px;min-width:250px;max-width:300px;box-shadow:0 1px 10px #0006;z-index:1000000000;position:fixed;top:0;right:0;background-color:#fff}.driver-popover *{font-family:Helvetica Neue,Inter,ui-sans-serif,"Apple Color Emoji",Helvetica,Arial,sans-serif}.driver-popover-title{font:19px/normal sans-serif;font-weight:700;display:block;position:relative;line-height:1.5;zoom:1;margin:0}.driver-popover-close-btn{all:unset;position:absolute;top:0;right:0;width:32px;height:28px;cursor:pointer;font-size:18px;font-weight:500;color:#d2d2d2;z-index:1;text-align:center;transition:color;transition-duration:.2s}.driver-popover-close-btn:hover,.driver-popover-close-btn:focus{color:#2d2d2d}.driver-popover-title[style*=block]+.driver-popover-description{margin-top:5px}.driver-popover-description{margin-bottom:0;font:14px/normal sans-serif;line-height:1.5;font-weight:400;zoom:1}.driver-popover-footer{margin-top:15px;text-align:right;zoom:1;display:flex;align-items:center;justify-content:space-between}.driver-popover-progress-text{font-size:13px;font-weight:400;color:#727272;zoom:1}.driver-popover-footer button{all:unset;display:inline-block;box-sizing:border-box;padding:3px 7px;text-decoration:none;text-shadow:1px 1px 0 #fff;background-color:#fff;color:#2d2d2d;font:12px/normal sans-serif;cursor:pointer;outline:0;zoom:1;line-height:1.3;border:1px solid #ccc;border-radius:3px}.driver-popover-footer .driver-popover-btn-disabled{opacity:.5;pointer-events:none}:not(body):has(>.driver-active-element){overflow:hidden!important}.driver-no-interaction,.driver-no-interaction *{pointer-events:none!important}.driver-popover-footer button:hover,.driver-popover-footer button:focus{background-color:#f7f7f7}.driver-popover-navigation-btns{display:flex;flex-grow:1;justify-content:flex-end}.driver-popover-navigation-btns button+button{margin-left:4px}.driver-popover-arrow{content:"";position:absolute;border:5px solid #fff}.driver-popover-arrow-side-over{display:none}.driver-popover-arrow-side-left{left:100%;border-right-color:transparent;border-bottom-color:transparent;border-top-color:transparent}.driver-popover-arrow-side-right{right:100%;border-left-color:transparent;border-bottom-color:transparent;border-top-color:transparent}.driver-popover-arrow-side-top{top:100%;border-right-color:transparent;border-bottom-color:transparent;border-left-color:transparent}.driver-popover-arrow-side-bottom{bottom:100%;border-left-color:transparent;border-top-color:transparent;border-right-color:transparent}.driver-popover-arrow-side-center{display:none}.driver-popover-arrow-side-left.driver-popover-arrow-align-start,.driver-popover-arrow-side-right.driver-popover-arrow-align-start{top:15px}.driver-popover-arrow-side-top.driver-popover-arrow-align-start,.driver-popover-arrow-side-bottom.driver-popover-arrow-align-start{left:15px}.driver-popover-arrow-align-end.driver-popover-arrow-side-left,.driver-popover-arrow-align-end.driver-popover-arrow-side-right{bottom:15px}.driver-popover-arrow-side-top.driver-popover-arrow-align-end,.driver-popover-arrow-side-bottom.driver-popover-arrow-align-end{right:15px}.driver-popover-arrow-side-left.driver-popover-arrow-align-center,.driver-popover-arrow-side-right.driver-popover-arrow-align-center{top:50%;margin-top:-5px}.driver-popover-arrow-side-top.driver-popover-arrow-align-center,.driver-popover-arrow-side-bottom.driver-popover-arrow-align-center{left:50%;margin-left:-5px}.driver-popover-arrow-none{display:none}
 .driver-fade .driver-popover{animation:none} /* never sampled mid-fade as invisible */
@@ -327,7 +439,7 @@ aside.right{border-left:1px solid var(--line)}
 </head>
 <body>
 
-<div id="splash" class="playing" role="dialog" aria-label="Põhja Transit Fleet Twin intro film">
+<div id="splash" class="playing" role="dialog" aria-label="Põhja Transit Fleet Twin welcome — use Next to step through four slides">
   <svg class="film-scene" viewBox="0 0 1200 675" preserveAspectRatio="xMidYMid slice" aria-hidden="true" focusable="false">
     <defs>
       <linearGradient id="filmSky" x1="0" y1="0" x2="0" y2="1">
@@ -479,106 +591,150 @@ aside.right{border-left:1px solid var(--line)}
     <line x1="0" y1="628" x2="1200" y2="628" stroke="#22385c" stroke-width="7" stroke-dasharray="10 22"/>
   </svg>
   <div class="film-vignette" aria-hidden="true"></div>
-  <p class="film-corner left" aria-hidden="true"><span class="rec"></span>FLEET TWIN · INTRO FILM</p>
-  <p class="film-corner right" id="filmFrame" aria-hidden="true">FRAME 114 / 114</p>
-  <div class="film-head">
-    <p class="film-kicker">TALLINN DISTRICT · LIVE OPERATIONS</p>
-    <p class="film-title">PÕHJA <span>TRANSIT</span></p>
-    <div class="film-rule" aria-hidden="true"></div>
-    <p class="film-sub">FLEET TWIN</p>
-    <p class="film-promise">Every tram, bus, van and port shuttle in the district — moving on one 3D twin.</p>
+  <div class="ob-top">
+    <p class="ob-brand" aria-hidden="true"><span class="rec"></span>PÕHJA TRANSIT · FLEET TWIN</p>
+    <button class="ob-skip" id="obSkip" type="button">Skip</button>
   </div>
-  <div class="film-foot">
-    <div class="film-kpis" aria-hidden="true">
-      <div class="film-kpi"><b data-count="59">59</b><label>VEHICLES</label></div>
-      <div class="film-kpi"><b data-count="8">8</b><label>LIVE ROUTES</label></div>
-      <div class="film-kpi"><b data-count="52">52</b><label>IN MOTION</label></div>
+  <div class="ob-stage" aria-live="polite">
+    <section class="ob-slide is-active" aria-label="Slide 1 of 4: Welcome">
+      <p class="ob-kicker">WELCOME</p>
+      <h2>The whole city,<br><span>live on one twin.</span></h2>
+      <p class="ob-body">Every tram, bus, van and port shuttle in the Tallinn district, moving in 3D as it happens. Take your time — nothing moves on until you tap <b>Next</b>.</p>
+      <div class="ob-visual" aria-hidden="true"><div class="ob-kpirow">
+        <div class="ob-kpi"><b>59</b><label>VEHICLES</label></div>
+        <div class="ob-kpi"><b>8</b><label>LIVE ROUTES</label></div>
+        <div class="ob-kpi"><b>52</b><label>IN MOTION</label></div>
+      </div></div>
+      <ul class="ob-points">
+        <li><b>Drag</b> to orbit the district, scroll or pinch to zoom.</li>
+        <li>The top bar keeps on-time %, charge and alerts in view.</li>
+      </ul>
+    </section>
+    <section class="ob-slide" aria-label="Slide 2 of 4: Follow any vehicle">
+      <p class="ob-kicker">FIND &amp; FOLLOW</p>
+      <h2>Follow any<br><span>vehicle.</span></h2>
+      <p class="ob-body">Search by vehicle ID in the fleet panel — try <b>BUS-122</b> — filter by type or status, or simply tap a vehicle in the 3D district.</p>
+      <div class="ob-visual" aria-hidden="true">
+        <div class="ob-search"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#8fa2bc" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.8-3.8"/></svg>BUS-122<span class="caret"></span></div>
+        <div class="ob-vehrow"><span class="dot"></span><b>BUS-122</b><span>Line 8 · Kesklinn → Port</span><span class="follow">FOLLOW</span></div>
+      </div>
+      <ul class="ob-points">
+        <li>Tap <b>Follow selected</b> and the camera rides along.</li>
+        <li>Battery, speed, ETA and health sit in the detail panel.</li>
+      </ul>
+    </section>
+    <section class="ob-slide" aria-label="Slide 3 of 4: Alerts find problems">
+      <p class="ob-kicker">ALERT FEED</p>
+      <h2>Alerts find<br><span>the problems.</span></h2>
+      <p class="ob-body">Delays, low batteries and maintenance flags land in the alert feed the moment they happen — no scanning the map, no guessing.</p>
+      <div class="ob-visual" aria-hidden="true">
+        <div class="ob-alert"><i class="hi"></i><div><b>TRM-204 delayed 6 min</b><br><span>Signal hold at Viru junction</span></div><time>08:41</time></div>
+        <div class="ob-alert"><i class="med"></i><div><b>VAN-031 charge low</b><br><span>18% — depot charger reserved</span></div><time>08:39</time></div>
+      </div>
+      <ul class="ob-points">
+        <li>Tap any alert and the camera <b>flies straight to that vehicle</b>.</li>
+        <li>Red needs action now; amber is worth watching.</li>
+      </ul>
+    </section>
+    <section class="ob-slide" aria-label="Slide 4 of 4: Control time">
+      <p class="ob-kicker">YOUR PACE</p>
+      <h2>You control<br><span>the time.</span></h2>
+      <p class="ob-body">Pause the simulation, speed it up to 4×, or flip the district to dusk to see evening operations with the lights on.</p>
+      <div class="ob-visual" aria-hidden="true"><div class="ob-time">
+        <div class="ob-seg"><span class="on">1×</span><span>2×</span><span>4×</span></div>
+        <div class="ob-skybar"></div>
+        <span class="ob-dusk">☾ DUSK</span>
+      </div></div>
+      <ul class="ob-points">
+        <li>Replay these slides anytime with the <b>FILM</b> button.</li>
+        <li>A short guided tour starts when you enter — close it anytime.</li>
+      </ul>
+    </section>
+  </div>
+  <div class="ob-foot">
+    <button class="ob-back" id="obBack" type="button" disabled>← Back</button>
+    <div class="ob-progress">
+      <div class="ob-dots" role="group" aria-label="Go to slide">
+        <button class="ob-dot" type="button" data-go="0" aria-label="Go to slide 1" aria-current="true"><i></i></button>
+        <button class="ob-dot" type="button" data-go="1" aria-label="Go to slide 2"><i></i></button>
+        <button class="ob-dot" type="button" data-go="2" aria-label="Go to slide 3"><i></i></button>
+        <button class="ob-dot" type="button" data-go="3" aria-label="Go to slide 4"><i></i></button>
+      </div>
+      <span class="ob-count" id="obCount">1 of 4</span>
+      <div class="ob-bar" aria-hidden="true"><i id="obBar" style="width:25%"></i></div>
     </div>
-    <div class="film-mid">
-      <p class="film-status" id="filmStatus" aria-hidden="true">READY · SIMULATED DEMO DATA</p>
-      <div class="film-progress" aria-hidden="true"><i id="filmBar"></i></div>
-    </div>
-    <button class="film-skip" id="filmSkip" type="button">SKIP&nbsp;▸</button>
+    <button class="ob-next" id="obNext" type="button">Next →</button>
   </div>
 </div>
 <script>
-/* Splash film controller: runs before the 3D code. The film holds its full
-   3.8s sequence even when the scene reports ready early — dismiss() only
-   registers the hand-off (tour start); Skip/Enter or the safety cap ends it
-   sooner, so the overlay can never trap the user. Reduced motion gets the
-   static poster frame with an immediate Enter button. */
+/* Onboarding carousel controller: fully manual — no auto-advance, no
+   auto-dismiss. The user steps through 4 slides with Next/Back/Skip,
+   dots, or arrow keys; the last slide's "Enter Fleet Twin" (or Skip)
+   hands off to the landing page, where dismiss()'s callback starts the
+   Driver.js tour as before. FILM replay restarts at slide 1. */
 window.__splash=(function(){
-  var DURATION=3800,FRAMES=114; /* 3.8s at 30fps */
   var el=document.getElementById('splash');
-  var bar=document.getElementById('filmBar');
-  var status=document.getElementById('filmStatus');
-  var frameEl=document.getElementById('filmFrame');
-  var skip=document.getElementById('filmSkip');
-  var counters=el.querySelectorAll('[data-count]');
+  var slides=el.querySelectorAll('.ob-slide');
+  var dots=el.querySelectorAll('.ob-dot');
+  var nextBtn=document.getElementById('obNext');
+  var backBtn=document.getElementById('obBack');
+  var skipBtn=document.getElementById('obSkip');
+  var count=document.getElementById('obCount');
+  var bar=document.getElementById('obBar');
   var reduced=window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  var started=0,done=true,raf=0,cap=0,onDone=null;
-  function setCounters(v){
-    for(var i=0;i<counters.length;i++){
-      var target=+counters[i].getAttribute('data-count');
-      counters[i].textContent=Math.round(target*v);
+  var TOTAL=slides.length, idx=0, done=false, onDone=null;
+  function render(){
+    for(var i=0;i<TOTAL;i++){
+      slides[i].classList.toggle('is-active',i===idx);
+      if(i===idx)dots[i].setAttribute('aria-current','true');
+      else dots[i].removeAttribute('aria-current');
     }
+    count.textContent=(idx+1)+' of '+TOTAL;
+    bar.style.width=((idx+1)/TOTAL*100)+'%';
+    backBtn.disabled=idx===0;
+    skipBtn.hidden=idx===TOTAL-1;
+    nextBtn.textContent=idx===TOTAL-1?'Enter Fleet Twin →':'Next →';
   }
-  function poster(msg){
-    setCounters(1);
-    bar.style.width='100%';
-    frameEl.textContent='FRAME '+FRAMES+' / '+FRAMES;
-    status.textContent=msg;
-    skip.innerHTML='ENTER NOW&nbsp;▸';
-  }
-  function tick(now){
-    var elapsed=now-started;
-    var p=Math.min(1,elapsed/DURATION);
-    bar.style.width=(p*100).toFixed(1)+'%';
-    frameEl.textContent='FRAME '+Math.round(p*FRAMES)+' / '+FRAMES;
-    var cp=Math.max(0,Math.min(1,(elapsed-1400)/2000));
-    setCounters(1-Math.pow(1-cp,3));
-    status.textContent=
-      p<0.34?'DRAWING THE DISTRICT':
-      p<0.62?'ROUTES LIVE — T1 · T2 · 8 · 21 · 40':
-      p<0.87?'59 VEHICLES ON THE TWIN':
-             'READY · SIMULATED DEMO DATA';
-    skip.innerHTML=(p>0.86?'ENTER NOW':'SKIP')+'&nbsp;▸';
-    if(p<1){raf=requestAnimationFrame(tick)}else{finish()}
+  function go(n){
+    idx=Math.max(0,Math.min(TOTAL-1,n));
+    render();
   }
   function finish(){
     if(done)return;done=true;
-    cancelAnimationFrame(raf);clearTimeout(cap);
-    poster('READY · SIMULATED DEMO DATA');
     el.classList.add('done');
     el.setAttribute('aria-hidden','true');
     setTimeout(function(){el.classList.add('gone')},reduced?30:540);
     if(onDone){var cb=onDone;onDone=null;cb()}
   }
-  function start(focusSkip){
-    done=false;
+  function advance(){ if(idx<TOTAL-1)go(idx+1); else finish(); }
+  function start(focusNext){
+    done=false;idx=0;
     el.classList.remove('gone','done');
     el.removeAttribute('aria-hidden');
-    el.classList.remove('playing');
-    void el.offsetWidth; /* restart CSS timeline on replay */
-    if(reduced){
-      poster('REDUCED MOTION · PRESS ENTER');
-    }else{
-      el.classList.add('playing');
-      started=performance.now();
-      raf=requestAnimationFrame(tick);
-      cap=setTimeout(finish,DURATION+700); /* rAF throttled in background tab */
-    }
-    if(focusSkip){try{skip.focus({preventScroll:true})}catch(e){skip.focus()}}
+    el.classList.toggle('playing',!reduced);
+    render();
+    if(focusNext){try{nextBtn.focus({preventScroll:true})}catch(e){nextBtn.focus()}}
   }
-  skip.addEventListener('click',finish);
+  nextBtn.addEventListener('click',advance);
+  backBtn.addEventListener('click',function(){go(idx-1)});
+  skipBtn.addEventListener('click',finish);
+  for(var i=0;i<dots.length;i++){
+    (function(d){d.addEventListener('click',function(){go(+d.getAttribute('data-go'))})})(dots[i]);
+  }
   document.addEventListener('keydown',function(e){
-    if(!done&&e.key==='Escape')finish();
+    if(done)return;
+    if(e.key==='ArrowRight'){e.preventDefault();advance()}
+    else if(e.key==='ArrowLeft'){e.preventDefault();go(idx-1)}
+    else if(e.key==='Enter'&&!(e.target&&e.target.tagName==='BUTTON')){
+      e.preventDefault();advance();
+    }
+    else if(e.key==='Escape'){finish()}
   });
-  start(reduced);
+  start(false);
   return{
     dismiss:function(cb){
       if(done){if(cb)cb();return}
-      onDone=cb||null; /* hand-off fires when the film ends or is skipped */
+      onDone=cb||null; /* fires only when the user enters or skips */
     },
     replay:function(cb){
       if(!done)return;
@@ -649,7 +805,7 @@ window.__splash=(function(){
       <button class="obtn" data-cam="follow" id="followBtn" aria-pressed="false">FOLLOW SELECTED</button>
     </div>
     <div class="overlay dayctl">
-      <button class="obtn" id="filmBtn" aria-label="Replay intro film">
+      <button class="obtn" id="filmBtn" aria-label="Replay welcome slides">
         <svg width="13" height="13" viewBox="0 0 24 24" fill="currentColor"><path d="M6 4l14 8-14 8z"/></svg>
         FILM
       </button>
@@ -1723,7 +1879,7 @@ function startTour(){
          description:'Delays, low batteries and maintenance flags land in this feed. Tap an alert and the camera flies straight to that vehicle.'}},
       {element:'.overlay.simctl',onHighlightStarted:tourStepPrep('vehicle'),
        popover:{title:'Run time your way',side:'top',align:'start',
-         description:'Pause the simulation or speed it up to 4× here, and use the DUSK button to switch the district to evening operations. Replay this tour with TOUR, or the intro film with FILM.'}}
+         description:'Pause the simulation or speed it up to 4× here, and use the DUSK button to switch the district to evening operations. Replay this tour with TOUR, or these welcome slides with FILM.'}}
     ]
   });
   tour.drive();
