@@ -607,7 +607,7 @@ aside.right{border-left:1px solid var(--line)}
       </div></div>
       <ul class="ob-points">
         <li><b>Drag</b> to orbit the district, scroll or pinch to zoom.</li>
-        <li>The top bar keeps on-time %, charge and alerts in view.</li>
+        <li><b>Real traffic physics</b> — vehicles brake, queue at stops and yield at crossings. Nothing passes through anything else.</li>
       </ul>
     </section>
     <section class="ob-slide" aria-label="Slide 2 of 4: Follow any vehicle">
@@ -616,7 +616,7 @@ aside.right{border-left:1px solid var(--line)}
       <p class="ob-body">Search by vehicle ID in the fleet panel — try <b>BUS-122</b> — filter by type or status, or simply tap a vehicle in the 3D district.</p>
       <div class="ob-visual" aria-hidden="true">
         <div class="ob-search"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#8fa2bc" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.8-3.8"/></svg>BUS-122<span class="caret"></span></div>
-        <div class="ob-vehrow"><span class="dot"></span><b>BUS-122</b><span>Line 8 · Kesklinn → Port</span><span class="follow">FOLLOW</span></div>
+        <div class="ob-vehrow"><span class="dot"></span><b>BUS-122</b><span>Line 8 · Väike-Õismäe → Äigrumäe</span><span class="follow">FOLLOW</span></div>
       </div>
       <ul class="ob-points">
         <li>Tap <b>Follow selected</b> and the camera rides along.</li>
@@ -629,7 +629,7 @@ aside.right{border-left:1px solid var(--line)}
       <p class="ob-body">Delays, low batteries and maintenance flags land in the alert feed the moment they happen — no scanning the map, no guessing.</p>
       <div class="ob-visual" aria-hidden="true">
         <div class="ob-alert"><i class="hi"></i><div><b>TRM-204 delayed 6 min</b><br><span>Signal hold at Viru junction</span></div><time>08:41</time></div>
-        <div class="ob-alert"><i class="med"></i><div><b>VAN-031 charge low</b><br><span>18% — depot charger reserved</span></div><time>08:39</time></div>
+        <div class="ob-alert"><i class="med"></i><div><b>VAN-54 charge low</b><br><span>18% — depot charger reserved</span></div><time>08:39</time></div>
       </div>
       <ul class="ob-points">
         <li>Tap any alert and the camera <b>flies straight to that vehicle</b>.</li>
@@ -836,6 +836,7 @@ window.__splash=(function(){
       <div><i style="background:#ffb43a"></i>Bus lines 8 · 21 · 40</div>
       <div><i style="background:#7ee2a8"></i>Delivery zones</div>
       <div><i style="background:#ff8a5c"></i>Port shuttle</div>
+      <div><i style="background:#ff5040"></i>Brake lights = slowing / yielding</div>
     </div>
     <div class="hint">DRAG TO ORBIT · TAP A VEHICLE</div>
     <div class="errtoast" id="errToast" role="alert"></div>
@@ -885,37 +886,38 @@ function pick(arr){return arr[Math.floor(rng()*arr.length)]}
 
 /* ================= network definition ================= */
 var ROUTES=[
- {id:'T1',type:'tram',color:0x3fd8ec,css:'#3fd8ec',name:'Kopli — Kadriorg',speed:34,
-  pts:[[-92,-18],[-52,-26],[-8,-20],[38,-24],[80,-14],[94,10],[58,26],[8,20],[-44,16],[-88,2]],
+ {id:'T1',type:'tram',color:0x3fd8ec,css:'#3fd8ec',name:'Kopli — Kadriorg',speed:40,
+  pts:[[115,6],[72,26],[1,35],[-68,28],[-113,7],[-115,-19],[-72,-40],[-1,-48],[68,-41],[113,-20]],
   stops:['Kopli','Telliskivi','Balti jaam','Viru','Kadriorg','Lasnamäe tee','Ülemiste','Keskturg','Kalamaja']},
- {id:'T2',type:'tram',color:0x3fd8ec,css:'#3fd8ec',name:'Mustamäe — Lennujaam',speed:32,
-  pts:[[-72,48],[-34,32],[8,36],[52,46],[86,36],[64,4],[22,-6],[-24,0],[-64,18]],
+ {id:'T2',type:'tram',color:0x3fd8ec,css:'#3fd8ec',name:'Mustamäe — Lennujaam',speed:38,
+  pts:[[78,26],[52,47],[-1,59],[-60,56],[-94,40],[-89,18],[-48,1],[12,-4],[62,6]],
   stops:['Mustamäe','Kristiine','Tondi','Järve','Lennujaam','Ülemiste','Kesklinn','Vabaduse väljak','Pelgulinn']},
- {id:'8',type:'bus',color:0xffb43a,css:'#ffb43a',name:'Väike-Õismäe — Äigrumäe',speed:30,
-  pts:[[-96,34],[-58,22],[-16,28],[28,18],[70,24],[96,6],[78,-20],[30,-12],[-22,-8],[-70,4]],
+ {id:'8',type:'bus',color:0xffb43a,css:'#ffb43a',name:'Väike-Õismäe — Äigrumäe',speed:36,
+  pts:[[96,28],[49,42],[-16,43],[-72,30],[-99,8],[-87,-14],[-39,-29],[26,-30],[82,-16],[109,6]],
   stops:['Õismäe','Haabersti','Kristiine','Solaris','Viru keskus','Sikupilli','Lasnamäe','Priisle','Kalamaja']},
- {id:'21',type:'bus',color:0xffb43a,css:'#ffb43a',name:'Kakumäe — Balti jaam',speed:28,
-  pts:[[-98,-6],[-64,-14],[-28,-30],[16,-34],[58,-30],[88,-34],[96,-6],[62,10],[14,6],[-38,10],[-80,8]],
+ {id:'21',type:'bus',color:0xffb43a,css:'#ffb43a',name:'Kakumäe — Balti jaam',speed:34,
+  pts:[[100,-29],[68,-16],[10,-12],[-54,-14],[-98,-24],[-105,-36],[-73,-48],[-15,-53],[49,-51],[93,-41]],
   stops:['Kakumäe','Rocca al Mare','Merimetsa','Balti jaam','Sadama','Reidi tee','Pirita tee','Kadriorg','Keskturg','Pelguranna']},
- {id:'40',type:'bus',color:0xffb43a,css:'#ffb43a',name:'Pelguranna — Priisle',speed:29,
-  pts:[[-84,56],[-40,50],[4,54],[48,58],[88,52],[98,28],[70,34],[26,30],[-20,34],[-62,40]],
+ {id:'40',type:'bus',color:0xffb43a,css:'#ffb43a',name:'Pelguranna — Priisle',speed:35,
+  pts:[[95,46],[52,63],[-10,69],[-71,64],[-105,48],[-100,29],[-57,12],[5,6],[66,10],[100,26]],
   stops:['Pelguranna','Sõle','Kristiine','Mustamäe tee','Männiku','Raudalu','Ülemiste','Lasnamäe','Tähesaju']},
- {id:'D-3',type:'van',color:0x7ee2a8,css:'#7ee2a8',name:'Delivery zone · Kesklinn',speed:36,
-  pts:[[-36,-16],[0,-26],[36,-14],[44,12],[12,24],[-24,18],[-44,2]],
+ {id:'D-3',type:'van',color:0x7ee2a8,css:'#7ee2a8',name:'Delivery zone · Kesklinn',speed:42,
+  pts:[[9,24],[-10,34],[-41,34],[-67,25],[-72,12],[-54,2],[-22,2],[4,10]],
   stops:['Depot gate','Old Town drop','Viru drop','Stockmann','Tatari','Pärnu mnt','Telliskivi']},
- {id:'D-7',type:'van',color:0x7ee2a8,css:'#7ee2a8',name:'Delivery zone · Lasnamäe',speed:38,
-  pts:[[30,-28],[72,-24],[96,-2],[84,30],[48,38],[24,12],[22,-12]],
+ {id:'D-7',type:'van',color:0x7ee2a8,css:'#7ee2a8',name:'Delivery zone · Lasnamäe',speed:44,
+  pts:[[112,13],[81,31],[41,28],[18,6],[24,-21],[56,-40],[95,-36],[118,-14]],
   stops:['Depot gate','Lasnamäe drop','Priisle','Tähesaju','Ülemiste city','Sikupilli','Pae']},
- {id:'P-1',type:'truck',color:0xff8a5c,css:'#ff8a5c',name:'Port shuttle · Sadam — Depot',speed:30,
-  pts:[[-78,44],[-92,14],[-94,-24],[-70,-38],[-30,-40],[18,-40],[58,-38],[40,-26],[-6,-28],[-52,-16],[-76,8]],
+ {id:'P-1',type:'truck',color:0xff8a5c,css:'#ff8a5c',name:'Port shuttle · Sadam — Depot',speed:36,
+  pts:[[-6,7],[-23,34],[-56,47],[-92,40],[-117,17],[-121,-15],[-104,-42],[-71,-55],[-35,-48],[-10,-25]],
   stops:['Depot','Kalaranna','Port gate A','Terminal D','Terminal A','Reidi tee','Sadama','Depot north']}
 ];
 var TYPE_META={
- tram:{label:'Tram',prefix:'TRM',base:201,len:14,wid:3.0,h:3.3,body:0xdfe9f2,stripe:0x3fd8ec},
- bus:{label:'Bus',prefix:'BUS',base:104,len:10.5,wid:3.0,h:3.2,body:0xf2b544,stripe:0x14213a},
- van:{label:'Delivery van',prefix:'VAN',base:41,len:6.2,wid:2.5,h:2.7,body:0xe8eef4,stripe:0x2fae72},
- truck:{label:'Service truck',prefix:'TRK',base:12,len:9.5,wid:2.9,h:3.4,body:0x9fb4c9,stripe:0xff8a5c}
+ tram:{label:'Tram',prefix:'TRM',base:201,len:7.8,wid:2.55,h:3.3,body:0xdfe9f2,stripe:0x3fd8ec,acc:0.75,brk:0.95,rank:0,latMin:1.3,latMax:1.85},
+ bus:{label:'Bus',prefix:'BUS',base:104,len:6.1,wid:2.55,h:3.2,body:0xf2b544,stripe:0x14213a,acc:0.9,brk:1.0,rank:1,latMin:0.15,latMax:2.4},
+ van:{label:'Delivery van',prefix:'VAN',base:41,len:4.3,wid:2.2,h:2.7,body:0xe8eef4,stripe:0x2fae72,acc:1.15,brk:1.15,rank:3,latMin:0.15,latMax:2.4},
+ truck:{label:'Service truck',prefix:'TRK',base:12,len:5.6,wid:2.45,h:3.4,body:0x9fb4c9,stripe:0xff8a5c,acc:0.8,brk:0.95,rank:2,latMin:0.15,latMax:2.4}
 };
+var LANE_OFFSET=1.58; /* right-hand traffic lane, units right of route centreline */
 var COUNTS={'T1':7,'T2':6,'8':7,'21':7,'40':6,'D-3':6,'D-7':6,'P-1':7}; /* 52 moving */
 var SHIFT_ENDS=['13:40','14:05','14:30','15:10','15:45','16:20','12:55'];
 
@@ -935,7 +937,9 @@ ROUTES.forEach(function(route){
       battery:Math.round(rr(22,97)),health:Math.round(rr(71,99)),
       status:delayed?'delayed':'service',delayMin:delayed?Math.round(rr(4,13)):0,
       driver:'D-'+Math.round(rr(120,480)),shiftEnd:pick(SHIFT_ENDS),
-      phase:rr(0,Math.PI*2),group:null,bodyMat:null,parked:null,visible:true
+      phase:rr(0,Math.PI*2),group:null,bodyMat:null,parked:null,visible:true,
+      s:0,v:0,acc:0,lat:LANE_OFFSET,latVel:0,pose:null,traffic:'CRUISING',dwell:0,nextStop:0,
+      yieldWait:0,headOnWait:0,creepZone:null,escape:0,braking:false,wheels:[],tlMat:null,wheelAngle:0,leader:null,leaderGap:Infinity
     };
     if(v.battery<30&&rng()<0.7)v.battery=Math.round(rr(31,60)); /* keep only a few low */
     vehicles.push(v);byId[id]=v;
@@ -956,7 +960,10 @@ parkedSpecs.forEach(function(spec,i){
     battery:spec.battery,health:spec.status==='maintenance'?Math.round(rr(52,68)):Math.round(rr(82,97)),
     status:spec.status,delayMin:0,driver:'—',shiftEnd:'—',phase:rr(0,6),
     group:null,bodyMat:null,visible:true,
-    parked:{x:-88+(i%4)*13,z:47+Math.floor(i/4)*11,rot:0}};
+    s:0,v:0,acc:0,lat:LANE_OFFSET,latVel:0,pose:null,traffic:'PARKED',dwell:0,nextStop:0,
+    yieldWait:0,headOnWait:0,creepZone:null,escape:0,braking:false,wheels:[],tlMat:null,wheelAngle:0,leader:null,leaderGap:Infinity,
+    /* parking bays south of the depot hall, clear of every live lane */
+    parked:{x:-102+i*8,z:80,rot:Math.PI/2}};
   vehicles.push(v);byId[id]=v;
 });
 var STATUS_LABEL={service:'IN SERVICE',delayed:'DELAYED',charging:'CHARGING',maintenance:'MAINTENANCE'};
@@ -1037,13 +1044,14 @@ function hash(s){var h=0;for(var i=0;i<s.length;i++)h=(h*31+s.charCodeAt(i))|0;r
 
 function nextStopInfo(v){
   if(v.parked)return{name:v.status==='charging'?'Depot charging hub':'Depot maintenance bay',eta:'—'};
-  var stops=v.route.stops,n=stops.length;
-  var idx=Math.ceil(v.t*n)%n;
-  var frac=((idx/n)-v.t+1)%1;
-  var distUnits=frac*(v.route.curveLength||420);
-  var kmh=Math.max(v.speedKmh,6);
-  var etaMin=Math.max(1,Math.round(distUnits/(kmh*0.14)/60*8));
-  return{name:stops[idx],eta:etaMin+' min'};
+  var stops=v.route.stops,idx=v.nextStop%stops.length;
+  var dist=0;
+  if(v.route.stopS){
+    dist=((v.route.stopS[idx]-(v.s+TYPE_META[v.type].len/2))%v.route.curveLength+v.route.curveLength)%v.route.curveLength;
+  }
+  var avg=Math.max(v.v,(v.cruise||4)*0.4,0.8);
+  var etaMin=Math.max(1,Math.round((dist/avg+v.dwell)/7.5));
+  return{name:stops[idx],eta:v.dwell>0?'at stop':etaMin+' min'};
 }
 function renderDetail(){
   var v=selected();if(!v)return;
@@ -1063,7 +1071,7 @@ function renderDetail(){
     +'<div class="field"><label>ETA</label><b id="dEta">'+ns.eta+'</b></div>'
     +'<div class="field"><label>DRIVER / SHIFT</label><b>'+(v.driver==='—'?'Unassigned':v.driver+' <small>· ends '+v.shiftEnd+'</small>')+'</b></div>'
     +'<div class="field"><label>HEALTH SCORE</label><b>'+v.health+'<small> / 100</small></b></div>'
-    +'<div class="field"><label>ROUTE</label><b>'+v.route.id+' <small>'+v.route.name+'</small></b></div>'
+    +'<div class="field"><label>TRAFFIC</label><b id="dTraffic">'+v.traffic+'</b></div>'
     +'<div class="field"><label>POSITION</label><b id="dPos">—</b></div>'
     +'</div>'
     +'<div class="detail-actions">'
@@ -1079,7 +1087,7 @@ function updateDetailLive(){
   var set=function(id,txt){var el=$(id);if(el)el.textContent=txt};
   set('dSpeed',Math.round(v.speedKmh)+' km/h');
   set('dBatt',Math.round(v.battery)+'%');
-  set('dStop',ns.name);set('dEta',ns.eta);
+  set('dStop',ns.name);set('dEta',ns.eta);set('dTraffic',v.traffic);
   var sb=$('dSpeedBar');if(sb)sb.style.width=Math.min(100,v.speedKmh/60*100)+'%';
   var bb=$('dBattBar');if(bb)bb.style.width=v.battery+'%';
   if(v.group){
@@ -1228,13 +1236,13 @@ function init3D(){
   scene.background=DAY.sky.clone();
   scene.fog=new THREE.Fog(DAY.fog.clone(),420,980);
   camera=new THREE.PerspectiveCamera(44,1,1,900);
-  var startDist=window.innerWidth<700?200:248;
+  var startDist=window.innerWidth<700?245:300;
   camera.position.set(startDist*0.52,startDist*0.62,startDist*0.78);
 
   controls=new THREE.OrbitControls(camera,renderer.domElement);
   controls.target.set(0,0,-4);
   controls.enableDamping=true;controls.dampingFactor=0.07;
-  controls.maxPolarAngle=Math.PI*0.46;controls.minDistance=26;controls.maxDistance=430;
+  controls.maxPolarAngle=Math.PI*0.46;controls.minDistance=26;controls.maxDistance=540;
   controls.addEventListener('start',function(){camTween=null});
 
   hemi=new THREE.HemisphereLight(0xbcd6f5,0x1c2739,DAY.hemi);scene.add(hemi);
@@ -1336,8 +1344,9 @@ function buildRoadsAndRoutes(){
       route.pts.map(function(p){return new THREE.Vector3(p[0],0,p[1])}),true,'catmullrom',0.55);
     route.curveLength=route.curve.getLength();
     route.samples=route.curve.getSpacedPoints(160);
-    /* asphalt bed + glowing route line + soft halo */
-    scene.add(ribbon(route.curve,route.type==='tram'?5.6:6.4,0x2b3c5c,0.02));
+    buildRouteTable(route);
+    /* asphalt bed (two lanes: right-hand traffic) + glowing route line + halo */
+    scene.add(ribbon(route.curve,route.type==='tram'?7.4:7.8,0x2b3c5c,0.02));
     scene.add(ribbon(route.curve,3.1,route.color,0.1,0.27));
     var line=ribbon(route.curve,route.type==='tram'?1.0:0.8,route.color,0.16);
     line.material=new THREE.MeshBasicMaterial({color:route.color,transparent:true,opacity:0.98});
@@ -1350,12 +1359,25 @@ function buildRoadsAndRoutes(){
       var m=new THREE.Mesh(stopGeo,stopMat);m.position.set(p.x,0.22,p.z);scene.add(m);
     });
   });
+  buildConflictZones();
+  initPhysics();
 }
+var routePointHash=null;
 function nearRoute(x,z,dist){
-  for(var i=0;i<ROUTES.length;i++){
-    var samples=ROUTES[i].samples;
-    for(var j=0;j<samples.length;j+=3){
-      var dx=samples[j].x-x,dz=samples[j].z-z;
+  if(!routePointHash){
+    routePointHash={};
+    ROUTES.forEach(function(route){
+      route.samples.forEach(function(p){
+        var key=Math.floor(p.x/10)+','+Math.floor(p.z/10);
+        (routePointHash[key]=routePointHash[key]||[]).push(p);
+      });
+    });
+  }
+  var cx=Math.floor(x/10),cz=Math.floor(z/10);
+  for(var gx=cx-1;gx<=cx+1;gx++)for(var gz=cz-1;gz<=cz+1;gz++){
+    var pts=routePointHash[gx+','+gz];if(!pts)continue;
+    for(var j=0;j<pts.length;j++){
+      var dx=pts[j].x-x,dz=pts[j].z-z;
       if(dx*dx+dz*dz<dist*dist)return true;
     }
   }
@@ -1490,9 +1512,15 @@ function buildPort(){
   var pl=labelSprite('PORT OF TALLINN',0.9);pl.position.set(-16,44,-52);scene.add(pl);
 }
 function buildDepot(){
-  var slab=new THREE.Mesh(new THREE.BoxGeometry(56,0.5,38),
+  var slab=new THREE.Mesh(new THREE.BoxGeometry(60,0.5,56),
     new THREE.MeshStandardMaterial({color:0x1c2a44,roughness:0.95}));
-  slab.position.set(-78,0.05,52);slab.receiveShadow=true;scene.add(slab);
+  slab.position.set(-78,0.05,61);slab.receiveShadow=true;scene.add(slab);
+  /* parking bay lines for the charging / maintenance row */
+  var bayMat=new THREE.MeshBasicMaterial({color:0x8fa2bc,transparent:true,opacity:0.5});
+  for(var bi=0;bi<=7;bi++){
+    var bay=new THREE.Mesh(new THREE.PlaneGeometry(0.35,15),bayMat);
+    bay.rotation.x=-Math.PI/2;bay.position.set(-106+bi*8,0.34,80);scene.add(bay);
+  }
   var hall=new THREE.Mesh(new THREE.BoxGeometry(34,8,13),
     new THREE.MeshStandardMaterial({color:0x2a3c5c,roughness:0.8,metalness:0.2}));
   hall.position.set(-82,4,66);hall.castShadow=true;scene.add(hall);
@@ -1553,8 +1581,630 @@ function buildAirport(){
   var al=labelSprite('LENNUJAAM · AIRPORT',0.8);al.position.set(84,24,48);scene.add(al);
 }
 
+
+/* ================= traffic physics =================
+   Real car-following physics, not scripted motion:
+   - every vehicle has a footprint (len x wid), speed, acceleration and
+     braking limits, a cruise speed and a curve speed limit;
+   - IDM (Intelligent Driver Model) car-following against the vehicle
+     ahead on the same route and any vehicle in the corridor ahead on
+     overlapping routes, so queues form at stops and behind slow traffic;
+   - right-hand lane offset, plus lateral avoidance shifts when an
+     oncoming vehicle would otherwise clip past (trams stay on rails);
+   - conflict zones precomputed where lane paths cross: vehicles yield
+     at a stop line with deterministic priority (tram first, then
+     earliest arrival, ageing so long-waiting traffic goes first),
+     box-junction discipline, a timed creep, a reverse-clear escape
+     for nose-to-nose deadlock, and phased gridlock-clearing release
+     by priority class if flow ever collapses;
+   - dwell at stops with doors-open pause, gradual pull-away;
+   - fixed 1/20s substeps at any sim speed (no tunnelling at 4x);
+   - a separation safety net: every proposed move is checked with
+     oriented bounding boxes and clamped so footprints never overlap.
+   Units: 1 unit ~ 2 m; speedKmh = v / 0.14 as before. */
+var physReady=false,physTime=0,conflictZones=[],physOrder=[];
+var physStats={minGap:Infinity,overlaps:0,clamps:0,yieldEvents:0,creeps:0,escapes:0,clearings:0};
+var speedEma=3,clearingUntil=-1,nextClearingAt=30,physGrid={},physGridKeys=[];
+function clampN(x,a,b){return x<a?a:x>b?b:x}
+function wrapDist(d,L){return ((d%L)+L)%L}
+function buildRouteTable(route){
+  var L=route.curveLength,step=0.75,n=Math.max(32,Math.round(L/step));
+  step=L/n;
+  var tb={step:step,n:n,x:new Float32Array(n),z:new Float32Array(n),
+          tx:new Float32Array(n),tz:new Float32Array(n),limit:new Float32Array(n)};
+  var pt=new THREE.Vector3(),tg=new THREE.Vector3(),i;
+  for(i=0;i<n;i++){
+    route.curve.getPointAt(i/n,pt);route.curve.getTangentAt(i/n,tg);
+    tb.x[i]=pt.x;tb.z[i]=pt.z;tb.tx[i]=tg.x;tb.tz[i]=tg.z;
+  }
+  /* curve speed limit from curvature, then a braking-profile pass so
+     vehicles slow down before the bend, not in it */
+  for(i=0;i<n;i++){
+    var a=(i-4+n)%n,b=(i+4)%n;
+    var cross=tb.tx[a]*tb.tz[b]-tb.tz[a]*tb.tx[b];
+    var dot=tb.tx[a]*tb.tx[b]+tb.tz[a]*tb.tz[b];
+    var kappa=Math.abs(Math.atan2(cross,dot))/(8*step);
+    tb.limit[i]=clampN(Math.sqrt(0.55/Math.max(kappa,0.0035)),1.7,6.2);
+  }
+  for(var pass=0;pass<2;pass++)for(i=n-1;i>=0;i--){
+    var j=(i+1)%n;
+    var allowed=Math.sqrt(tb.limit[j]*tb.limit[j]+2*0.75*step);
+    if(allowed<tb.limit[i])tb.limit[i]=allowed;
+  }
+  route.table=tb;
+  route.stopS=route.stops.map(function(_,k){return k/route.stops.length*L});
+  route.zoneEntries=[];route.vehicles=[];
+}
+function poseAt(route,s,lat,out){
+  var tb=route.table,n=tb.n,L=route.curveLength;
+  var u=wrapDist(s,L)/tb.step,i=Math.floor(u)%n,j=(i+1)%n,f=u-Math.floor(u);
+  var tx=tb.tx[i]+(tb.tx[j]-tb.tx[i])*f,tz=tb.tz[i]+(tb.tz[j]-tb.tz[i])*f;
+  var m=Math.sqrt(tx*tx+tz*tz)||1;tx/=m;tz/=m;
+  out.x=tb.x[i]+(tb.x[j]-tb.x[i])*f-tz*lat;
+  out.z=tb.z[i]+(tb.z[j]-tb.z[i])*f+tx*lat;
+  out.fx=tx;out.fz=tz;out.rx=-tz;out.rz=tx;
+  return out;
+}
+function limitAt(route,s){
+  var tb=route.table,n=tb.n;
+  var u=wrapDist(s,route.curveLength)/tb.step,i=Math.floor(u)%n,j=(i+1)%n,f=u-Math.floor(u);
+  return tb.limit[i]+(tb.limit[j]-tb.limit[i])*f;
+}
+/* signed separation between two oriented footprints (SAT):
+   >0 clear by that much, <0 overlapping by that much */
+function obbGap(a,b){
+  var dx=b.pose.x-a.pose.x,dz=b.pose.z-a.pose.z;
+  var reach=(a.len+b.len)/2+(a.wid+b.wid)/2+1;
+  if(dx*dx+dz*dz>reach*reach)return 99;
+  var best=-Infinity,ux,uz,sep;
+  ux=a.pose.fx;uz=a.pose.fz;
+  sep=Math.abs(dx*ux+dz*uz)-a.len/2-b.len/2*Math.abs(b.pose.fx*ux+b.pose.fz*uz)-b.wid/2*Math.abs(b.pose.rx*ux+b.pose.rz*uz);
+  if(sep>best)best=sep;
+  ux=a.pose.rx;uz=a.pose.rz;
+  sep=Math.abs(dx*ux+dz*uz)-a.wid/2-b.len/2*Math.abs(b.pose.fx*ux+b.pose.fz*uz)-b.wid/2*Math.abs(b.pose.rx*ux+b.pose.rz*uz);
+  if(sep>best)best=sep;
+  ux=b.pose.fx;uz=b.pose.fz;
+  sep=Math.abs(dx*ux+dz*uz)-b.len/2-a.len/2*Math.abs(a.pose.fx*ux+a.pose.fz*uz)-a.wid/2*Math.abs(a.pose.rx*ux+a.pose.rz*uz);
+  if(sep>best)best=sep;
+  ux=b.pose.rx;uz=b.pose.rz;
+  sep=Math.abs(dx*ux+dz*uz)-b.wid/2-a.len/2*Math.abs(a.pose.fx*ux+a.pose.fz*uz)-a.wid/2*Math.abs(a.pose.rx*ux+a.pose.rz*uz);
+  if(sep>best)best=sep;
+  return best;
+}
+function segIntersect(a,b,c,d){
+  var rx=b.x-a.x,rz=b.z-a.z,sx=d.x-c.x,sz=d.z-c.z;
+  var den=rx*sz-rz*sx;
+  if(Math.abs(den)<1e-9)return null;
+  var t=((c.x-a.x)*sz-(c.z-a.z)*sx)/den,u=((c.x-a.x)*rz-(c.z-a.z)*rx)/den;
+  if(t<0||t>1||u<0||u>1)return null;
+  var rl=Math.hypot(rx,rz),sl=Math.hypot(sx,sz);
+  var cos=Math.abs((rx*sx+rz*sz)/(rl*sl));
+  return{x:a.x+rx*t,z:a.z+rz*t,t:t,u:u,sin:Math.sqrt(Math.max(0.02,1-cos*cos)),cos:cos};
+}
+function buildConflictZones(){
+  conflictZones=[];
+  var segs=[],cell=7,grid={};
+  ROUTES.forEach(function(route){
+    var pts=[],step2=route.table.step*2,count=Math.floor(route.table.n/2),pose={};
+    for(var i=0;i<count;i++){
+      poseAt(route,i*step2,LANE_OFFSET,pose);
+      pts.push({x:pose.x,z:pose.z,s:i*step2});
+    }
+    route.lanePts=pts;
+    for(var k=0;k<pts.length;k++){
+      var seg={id:segs.length,route:route,a:pts[k],b:pts[(k+1)%pts.length],ds:step2};
+      segs.push(seg);
+      var minx=Math.floor(Math.min(seg.a.x,seg.b.x)/cell),maxx=Math.floor(Math.max(seg.a.x,seg.b.x)/cell);
+      var minz=Math.floor(Math.min(seg.a.z,seg.b.z)/cell),maxz=Math.floor(Math.max(seg.a.z,seg.b.z)/cell);
+      for(var gx=minx;gx<=maxx;gx++)for(var gz=minz;gz<=maxz;gz++){
+        var key=gx+','+gz;(grid[key]=grid[key]||[]).push(seg);
+      }
+    }
+  });
+  var seen={};
+  segs.forEach(function(seg){
+    var minx=Math.floor(Math.min(seg.a.x,seg.b.x)/cell),maxx=Math.floor(Math.max(seg.a.x,seg.b.x)/cell);
+    var minz=Math.floor(Math.min(seg.a.z,seg.b.z)/cell),maxz=Math.floor(Math.max(seg.a.z,seg.b.z)/cell);
+    for(var gx=minx;gx<=maxx;gx++)for(var gz=minz;gz<=maxz;gz++){
+      (grid[gx+','+gz]||[]).forEach(function(other){
+        if(other.id<=seg.id)return;
+        var pairKey=seg.id+'_'+other.id;
+        if(seen[pairKey])return;seen[pairKey]=1;
+        if(seg.route===other.route){
+          var ds=Math.abs(seg.a.s-other.a.s);
+          if(Math.min(ds,seg.route.curveLength-ds)<34)return;
+        }
+        var hit=segIntersect(seg.a,seg.b,other.a,other.b);
+        if(!hit||hit.cos>0.974)return; /* near-parallel: corridor IDM handles it */
+        var zone=null;
+        for(var zi=0;zi<conflictZones.length;zi++){
+          var z=conflictZones[zi];
+          if(Math.hypot(z.x-hit.x,z.z-hit.z)<7){zone=z;break}
+        }
+        if(!zone){zone={x:hit.x,z:hit.z,entries:[]};conflictZones.push(zone)}
+        [[seg,hit.t,other.route],[other,hit.u,seg.route]].forEach(function(part){
+          var sg=part[0],sPos=wrapDist(sg.a.s+part[1]*sg.ds,sg.route.curveLength);
+          var clearance=clampN((TYPE_META[part[2].type].wid/2+0.9)/hit.sin,2.4,7);
+          var existing=null;
+          zone.entries.forEach(function(e){
+            if(e.route===sg.route){
+              var dd=Math.abs(e.s-sPos);
+              if(Math.min(dd,sg.route.curveLength-dd)<8)existing=e;
+            }
+          });
+          if(existing)existing.clearance=Math.max(existing.clearance,clearance);
+          else zone.entries.push({route:sg.route,s:sPos,clearance:clearance,zone:zone});
+        });
+      });
+    }
+  });
+  conflictZones=conflictZones.filter(function(z){return z.entries.length>=2});
+  conflictZones.forEach(function(z){
+    z.entries.forEach(function(e){e.route.zoneEntries.push(e)});
+  });
+  ROUTES.forEach(function(r){r.zoneEntries.sort(function(a,b){return a.s-b.s})});
+}
+function initPhysics(){
+  ROUTES.forEach(function(route){
+    route.vehicles=vehicles.filter(function(v){return !v.parked&&v.route===route});
+  });
+  Object.keys(TYPE_META).forEach(function(k){var m=TYPE_META[k];m.sqrtAB=Math.sqrt(m.acc*m.brk)});
+  vehicles.forEach(function(v){
+    var meta=TYPE_META[v.type];
+    v.len=meta.len;v.wid=meta.wid;
+    if(v.parked){
+      v.pose={x:v.parked.x,z:v.parked.z,
+        fx:Math.cos(v.parked.rot),fz:-Math.sin(v.parked.rot),rx:0,rz:0};
+      v.pose.rx=-v.pose.fz;v.pose.rz=v.pose.fx;
+      v.v=0;v.cruise=0;v.traffic=v.status==='charging'?'CHARGING AT DEPOT':'IN MAINTENANCE BAY';
+      return;
+    }
+    v.s=v.t*v.route.curveLength;
+    v.lat=LANE_OFFSET;v.latVel=0;
+    v.cruise=v.targetSpeed*0.14*(v.status==='delayed'?0.85:1);
+    v.v=Math.min(v.cruise,limitAt(v.route,v.s))*0.8;
+    v.acc=0;v.dwell=0;v.yieldWait=0;v.headOnWait=0;v.creepZone=null;v.escape=0;
+    v.nextStop=0;
+    for(var i=0;i<v.route.stopS.length;i++){
+      if(v.route.stopS[i]>v.s+meta.len/2+2){v.nextStop=i;break}
+    }
+    v.pose=poseAt(v.route,v.s,v.lat,{});
+  });
+  /* resolve any initial footprint overlap by easing the lower-priority
+     vehicle back along its route until every footprint is clear */
+  for(var iter=0;iter<400;iter++){
+    var moved=false;
+    for(var i=0;i<vehicles.length&&!moved;i++)for(var j=i+1;j<vehicles.length;j++){
+      var a=vehicles[i],b=vehicles[j];
+      if(obbGap(a,b)<0.7){
+        var victim=null;
+        if(!a.parked&&!b.parked)victim=TYPE_META[a.type].rank>=TYPE_META[b.type].rank?a:b;
+        else victim=a.parked?b:a;
+        if(victim.parked)continue;
+        victim.s=wrapDist(victim.s-1.4,victim.route.curveLength);
+        poseAt(victim.route,victim.s,victim.lat,victim.pose);
+        moved=true;break;
+      }
+    }
+    if(!moved)break;
+  }
+  /* leader on each route is stable: IDM + separation mean no overtaking */
+  ROUTES.forEach(function(route){
+    var sorted=route.vehicles.slice().sort(function(a,b){return a.s-b.s});
+    sorted.forEach(function(v,i){v.leader=sorted[(i+1)%sorted.length]});
+  });
+  vehicles.forEach(function(v){
+    if(v.parked)return;
+    if(v.leader&&v.leader!==v){
+      var gap=wrapDist(v.leader.s-v.s,v.route.curveLength)-(v.len+v.leader.len)/2;
+      if(gap<10)v.v=Math.min(v.v,Math.max(0.4,v.leader.v+gap*0.12));
+    }
+    v.t=v.s/v.route.curveLength;
+    v.speedKmh=v.v/0.14;
+  });
+  physOrder=vehicles.filter(function(v){return !v.parked})
+    .sort(function(a,b){return TYPE_META[a.type].rank-TYPE_META[b.type].rank});
+  physReady=true;
+}
+function idmAccel(v,aFree,gap,leaderV){
+  var meta=TYPE_META[v.type];
+  gap=Math.max(gap,0.25);
+  var dv=v.v-leaderV;
+  var sStar=1.15+Math.max(0,v.v*0.62+v.v*dv/(2*meta.sqrtAB));
+  var ratio=sStar/gap;
+  return aFree-meta.acc*ratio*ratio;
+}
+function zoneOccupied(v,entry){
+  var occupied=false;
+  entry.zone.entries.forEach(function(otherEntry){
+    otherEntry.route.vehicles.forEach(function(o){
+      if(o===v)return;
+      var L=o.route.curveLength,dOther=otherEntry.s-o.s;
+      if(dOther<0)dOther+=L;
+      if(dOther<o.len/2+1.2||dOther>L-(o.len/2+0.8))occupied=true;
+    });
+  });
+  return occupied;
+}
+function priorityClear(v,entry,frontGap){
+  var cacheKey=TYPE_META[v.type].rank+'|'+Math.round(frontGap/4)+'|'+Math.round(v.v);
+  if(entry.zone._pcTime===physTime&&entry.zone._pc&&cacheKey in entry.zone._pc)
+    return entry.zone._pc[cacheKey];
+  var result=priorityClearUncached(v,entry,frontGap);
+  if(entry.zone._pcTime!==physTime){entry.zone._pcTime=physTime;entry.zone._pc={}}
+  entry.zone._pc[cacheKey]=result;
+  return result;
+}
+function priorityClearUncached(v,entry,frontGap){
+  var egoRank=TYPE_META[v.type].rank;
+  var egoDist=frontGap+entry.clearance;
+  var clearDist=egoDist+entry.clearance+v.len;
+  var egoClear=v.v<0.5?2.5+clearDist/2.2:clearDist/Math.max(v.v,1.1);
+  var bonus=function(x){return x.type==='tram'?2.2:x.type==='bus'?0.6:x.type==='truck'?0.3:0};
+  var egoScore=egoDist/Math.max(v.v,0.6)-bonus(v)-Math.min(6,(v.yieldWait||0)*0.4);
+  var clear=true;
+  entry.zone.entries.forEach(function(otherEntry){
+    otherEntry.route.vehicles.forEach(function(o){
+      if(o===v||!clear)return;
+      var L=o.route.curveLength,dOther=otherEntry.s-o.s;if(dOther<0)dOther+=L;
+      if(dOther<o.len/2+1.2||dOther>L-(o.len/2+0.8)){clear=false;return}
+      var oRank=TYPE_META[o.type].rank;
+      if(oRank>egoRank)return;
+      var approach=dOther-o.len/2;
+      if(approach<34){
+        var otherEta=approach/Math.max(o.v,0.6);
+        if(oRank<egoRank){if(otherEta<egoClear+0.8)clear=false;return}
+        var score=otherEta-bonus(o);
+        if(o.dwell>0)score+=6;
+        if(o.v<0.1&&o.yieldWait>1)score+=2.5+Math.min(8,o.yieldWait*0.5);
+        if(score<egoScore-0.35&&otherEta<egoClear+0.5)clear=false;
+      }
+    });
+  });
+  return clear;
+}
+function physSubstep(h){
+  physTime+=h;
+  /* gridlock management: if flow collapses, release traffic by priority
+     class in phases (trams, then buses, trucks, vans) to drain the ring */
+  var avgV=0;for(var av=0;av<physOrder.length;av++)avgV+=Math.abs(physOrder[av].v);
+  avgV/=Math.max(1,physOrder.length);
+  speedEma+=(avgV-speedEma)*Math.min(1,h/8);
+  if(physTime>nextClearingAt&&speedEma<1.6&&physTime>clearingUntil){
+    clearingUntil=physTime+96;nextClearingAt=physTime+115;physStats.clearings++;
+  }
+  state.simMinutes+=h*0.2; /* 1 sim second = 12 clock seconds, as before */
+  state.energyKwh+=h*1.9;
+  var moving=physOrder,i,j,v,meta;
+  /* spatial hash (40u cells): corridor, safety and gap checks only
+     look at neighbouring cells instead of the whole fleet */
+  var grid=physGrid;
+  for(var gk=0;gk<physGridKeys.length;gk++)grid[physGridKeys[gk]].length=0;
+  physGridKeys.length=0;
+  for(i=0;i<vehicles.length;i++){
+    var gv=vehicles[i];gv._idx=i;
+    var gkey=(Math.floor(gv.pose.x/40)+10)*100+(Math.floor(gv.pose.z/40)+10);
+    if(!grid[gkey])grid[gkey]=[];
+    if(grid[gkey].length===0)physGridKeys.push(gkey);
+    grid[gkey].push(gv);
+  }
+  for(i=0;i<vehicles.length;i++){
+    v=vehicles[i];
+    var cx=Math.floor(v.pose.x/40),cz=Math.floor(v.pose.z/40),nb=v._neighbors||(v._neighbors=[]);
+    nb.length=0;
+    for(var gx=cx-1;gx<=cx+1;gx++)for(var gz=cz-1;gz<=cz+1;gz++){
+      var cellArr=grid[(gx+10)*100+(gz+10)];
+      if(cellArr)for(var ci=0;ci<cellArr.length;ci++)if(cellArr[ci]!==v)nb.push(cellArr[ci]);
+    }
+    v._neighbors=nb;
+  }
+  /* --- decide acceleration + lateral target for every vehicle --- */
+  for(i=0;i<moving.length;i++){
+    v=moving[i];meta=TYPE_META[v.type];
+    var L=v.route.curveLength;
+    if(v.creepZone){
+      var creepD=wrapDist(v.creepEntryS-v.s,L);
+      if(creepD>L/2||creepD-v.len/2-(v.creepClearance||3)<0)v.creepZone=null;
+    }
+    var v0=Math.min(v.cruise,limitAt(v.route,v.s+v.v*0.9+2));
+    if(v.creepZone)v0=Math.min(v0,1.15);
+    var vr=v.v/Math.max(v0,0.01),vr2=vr*vr;
+    var aFree=Math.max(meta.acc*(1-vr2*vr2),-meta.acc*1.2);
+    var a=aFree;
+    var stateLabel=v.v>0.3?'CRUISING':'STOPPED';
+    var yieldActive=false,headOnActive=false,latTarget=LANE_OFFSET,latThreat=0,corridorGap=Infinity,corridorSpeed=0;
+    var latLo=meta.latMin,latHi=meta.latMax,nearestGap=Infinity,nearestVeh=null;
+    if(v.dwell>0){
+      v.dwell-=h;a=-2;stateLabel='DWELLING · DOORS OPEN';
+      if(v.dwell<=0)v.nextStop=(v.nextStop+1)%v.route.stopS.length;
+    }else if(v.escape>0){
+      stateLabel='REVERSING TO CLEAR';
+    }else if(v.hold>0){
+      v.hold-=h;a=-2;stateLabel='WAITING · LETTING TRAFFIC CLEAR';
+    }else{
+      /* next stop: brake to the stop line, dwell, pull away */
+      var stopS=v.route.stopS[v.nextStop];
+      var dStop=wrapDist(stopS-(v.s+v.len/2),L);
+      var servesStop=(Math.abs(hash(v.id+'stop'+v.nextStop))%5)<2;
+      if(dStop>L-4&&v.v>0.3){v.nextStop=(v.nextStop+1)%v.route.stopS.length}
+      else if(!servesStop&&dStop<16){
+        if(v.v>v.cruise*0.5)a=Math.min(a,-0.35);
+        if(dStop<1)v.nextStop=(v.nextStop+1)%v.route.stopS.length;
+      }
+      else if(servesStop&&dStop<42){
+        a=Math.min(a,idmAccel(v,aFree,dStop+1.0,0));
+        if(dStop<14&&v.v>0.4)stateLabel='BRAKING FOR STOP';
+        if(dStop<0.9&&v.v<0.3){
+          v.dwell=2.5+(Math.abs(hash(v.id+v.nextStop+Math.floor(physTime/60)))%16)/10;
+          v.v=0;a=-2;stateLabel='DWELLING · DOORS OPEN';
+        }
+      }
+      /* same-route leader */
+      v.leaderGap=Infinity;
+      if(v.leader&&v.leader!==v){
+        var arcGap=wrapDist(v.leader.s-v.s,L)-(v.len+v.leader.len)/2;
+        v.leaderGap=arcGap;
+        if(arcGap<46){
+          a=Math.min(a,idmAccel(v,aFree,arcGap,Math.max(0,v.leader.v)));
+          if(v.v<0.35&&v.leader.v<0.35&&arcGap<4.5)stateLabel='QUEUED IN TRAFFIC';
+          else if(arcGap<9&&v.v>v.leader.v+0.4)stateLabel='FOLLOWING · BRAKING';
+        }
+      }
+      /* corridor scan: overlapping routes, oncoming, crossing, parked */
+      for(j=0;j<v._neighbors.length;j++){
+        var o=v._neighbors[j];if(o===v.leader)continue;
+        var dx=o.pose.x-v.pose.x,dz=o.pose.z-v.pose.z;
+        if(dx*dx+dz*dz>1600)continue;
+        if(dx*dx+dz*dz<484){var ng=obbGap(v,o);if(ng<nearestGap){nearestGap=ng;nearestVeh=o}}
+        var dLong=dx*v.pose.fx+dz*v.pose.fz;
+        var dLat=dx*v.pose.rx+dz*v.pose.rz;
+        var cos=v.pose.fx*o.pose.fx+v.pose.fz*o.pose.fz;
+        var halfWid=(v.wid+o.wid)/2;
+        if(Math.abs(dLong)<v.len&&Math.abs(dLat)<halfWid+1.4){
+          if(dLat>0)latHi=Math.min(latHi,v.lat+dLat-halfWid-0.35);
+          else latLo=Math.max(latLo,v.lat+dLat+halfWid+0.35);
+        }
+        if(o.parked||cos>0.35){
+          if(dLong>-1&&dLong<40&&Math.abs(dLat)<halfWid+0.6){
+            var gap=dLong-(v.len+o.len)/2;
+            if(gap>-2){
+              if(gap<corridorGap){corridorGap=gap;corridorSpeed=o.v}
+              a=Math.min(a,idmAccel(v,aFree,gap,Math.max(0,o.v*cos)));
+              if(gap<9&&v.v>o.v+0.4)stateLabel='FOLLOWING · BRAKING';
+              if(v.v<0.35&&o.v<0.35&&gap<4.5)stateLabel='QUEUED IN TRAFFIC';
+            }
+          }
+        }else if(cos<-0.35){
+          var needed=halfWid+0.75;
+          if(dLong>-6&&dLong<38&&Math.abs(dLat)<needed+1.8){
+            var delta=-Math.sign(dLat||(v.id<o.id?1:-1))*(needed+0.25-Math.abs(dLat));
+            var cand=clampN(v.lat+delta,meta.latMin,meta.latMax);
+            if(Math.abs(cand-LANE_OFFSET)>latThreat){latThreat=Math.abs(cand-LANE_OFFSET);latTarget=cand}
+            if(Math.abs(dLat)<needed-0.1&&dLong>0){
+              var hgap=dLong-(v.len+o.len)/2;
+              a=Math.min(a,idmAccel(v,aFree,hgap,0));
+              headOnActive=true;v.headOnOther=o;
+              if(v.v>0.4)stateLabel='BRAKING · ONCOMING';
+            }
+          }
+        }else{
+          if(dLong>-v.len/2&&dLong<34&&Math.abs(dLat)<halfWid+0.65){
+            var cgap=dLong-(v.len+o.len)/2;
+            if(cgap<26){
+              /* ignore a crossing vehicle that will clear before we arrive */
+              var latSpeed=o.v*(o.pose.fx*v.pose.rx+o.pose.fz*v.pose.rz);
+              var clears=false;
+              if(o.v>0.2&&Math.abs(latSpeed)>0.05){
+                var extent=halfWid+o.len/2;
+                var tClear=(latSpeed*dLat>0?extent-Math.abs(dLat):extent+Math.abs(dLat))/Math.abs(latSpeed);
+                clears=tClear<Math.max(cgap,0)/Math.max(v.v,0.6)-0.4;
+              }
+              if(!clears){
+                a=Math.min(a,idmAccel(v,aFree,cgap,0));
+                if(v.v>0.4)stateLabel='BRAKING · CROSSING';
+              }
+            }
+          }
+          if(dLong>2&&dLong<30&&Math.abs(dLat)<halfWid+0.8){
+            var delta2=-Math.sign(dLat||1)*(halfWid+0.9-Math.abs(dLat));
+            var cand2=clampN(v.lat+delta2,meta.latMin,meta.latMax);
+            if(Math.abs(cand2-LANE_OFFSET)>latThreat){latThreat=Math.abs(cand2-LANE_OFFSET);latTarget=cand2}
+          }
+        }
+      }
+      /* conflict zones: yield at the stop line unless committed/claimed */
+      var entries=v.route.zoneEntries;
+      for(j=0;j<entries.length;j++){
+        var entry=entries[j];
+        var dEntry=entry.s-v.s;if(dEntry<0)dEntry+=L;
+        var frontGap=dEntry-v.len/2-entry.clearance;
+        if(frontGap<-0.6||frontGap>26)continue;
+        if(v.creepZone===entry.zone)continue;
+        /* box junction: never enter a crossing you cannot clear */
+        var spaceAhead=Math.min(v.leaderGap,corridorGap);
+        var aheadSpeed=corridorGap<v.leaderGap?corridorSpeed:(v.leader?v.leader.v:9);
+        var boxBlocked=frontGap>0.2&&aheadSpeed<0.5&&
+          spaceAhead<frontGap+entry.clearance+1;
+        var red;
+        if(physTime<clearingUntil){
+          var elapsed=96-(clearingUntil-physTime);
+          var activeRoute=ROUTES[Math.floor(elapsed/12)%ROUTES.length];
+          if(v.route===activeRoute)continue; /* active route drains through */
+          red=true;
+        }else red=boxBlocked?true:!priorityClear(v,entry,frontGap);
+        if(!red&&!boxBlocked)continue;
+        var committed=!boxBlocked&&v.v>1.4&&frontGap<v.v*v.v/(2*1.6);
+        if(committed)continue;
+        a=Math.min(a,idmAccel(v,aFree,frontGap,0));
+        if(!yieldActive){yieldActive=true;v.yieldZone=entry}
+        stateLabel=v.v<0.35?(boxBlocked&&!red?'QUEUED · BOX JUNCTION':'YIELDING AT CROSSING')
+                            :(boxBlocked&&!red?'BRAKING · QUEUE':'BRAKING · YIELDING');
+      }
+    }
+    /* anti-gridlock: timed creep, then a slow reverse as last resort */
+    if(yieldActive&&v.v<0.25)v.yieldWait+=h;
+    else if(v.v>0.8)v.yieldWait=0;
+    if(v.yieldWait>14+meta.rank*3&&v.yieldZone&&!zoneOccupied(v,v.yieldZone)){
+      v.creepZone=v.yieldZone.zone;v.creepEntryS=v.yieldZone.s;v.creepClearance=v.yieldZone.clearance;
+      v.yieldWait=0;physStats.creeps++;
+    }
+    if(headOnActive&&v.v<0.15)v.headOnWait+=h;
+    else if(v.v>0.6)v.headOnWait=0;
+    if(yieldActive&&!v.wasYielding)physStats.yieldEvents++;
+    v.wasYielding=yieldActive;
+    if(v.v<0.12&&nearestGap<0.4&&v.dwell<=0&&v.leaderGap>2.5)v.blockedTime=(v.blockedTime||0)+h;
+    else if(v.v>0.5)v.blockedTime=0;
+    var mayReverse=v.headOnOther&&(meta.rank>TYPE_META[v.headOnOther.type].rank||
+      (meta.rank===TYPE_META[v.headOnOther.type].rank&&v.id>v.headOnOther.id));
+    var blockedByLower=nearestVeh&&(meta.rank>TYPE_META[nearestVeh.type].rank||
+      (meta.rank===TYPE_META[nearestVeh.type].rank&&v.id>nearestVeh.id));
+    if(blockedByLower&&v.blockedTime>10&&v.escape<=0&&!(v.hold>0)){
+      v.escape=7;v.blockedTime=0;physStats.escapes++;
+    }
+    else if(mayReverse&&v.headOnWait>(meta.rank>=2?14:20)&&v.escape<=0){
+      v.escape=5;v.headOnWait=0;physStats.escapes++;
+    }
+    if(a<-0.18&&stateLabel==='CRUISING')stateLabel='BRAKING';
+    else if(a>0.18&&v.v>0.3&&stateLabel==='CRUISING')stateLabel='ACCELERATING';
+    v.traffic=stateLabel;
+    v.accDesired=clampN(a,-1.85,meta.acc);
+    /* lateral avoidance movement, rate-limited like real steering */
+    latTarget=clampN(latTarget,Math.min(latLo,latHi),Math.max(latLo,latHi));
+    var desiredLatVel=clampN((latTarget-v.lat)*1.4,-0.55,0.55);
+    v.latVel+=clampN(desiredLatVel-v.latVel,-1.8*h,1.8*h);
+    v.prevLat=v.lat;
+    v.lat=clampN(v.lat+v.latVel*h,meta.latMin-0.05,meta.latMax+0.05);
+  }
+  /* --- integrate in priority order with the separation safety net --- */
+  var trial={};
+  for(i=0;i<moving.length;i++){
+    v=moving[i];meta=TYPE_META[v.type];
+    if(v.dwell>0){v.v=0;v.acc=0}
+    else if(v.escape>0){
+      v.escape-=h;v.v=Math.max(v.v-0.9*h,-1.1);v.acc=-0.9;
+      if(v.escape<=0)v.hold=4;
+    }else{
+      var downRate=v.accDesired<-1.2?7:4;
+      v.acc=clampN(v.accDesired,v.acc-downRate*h,v.acc+2.2*h);
+      v.v=Math.max(0,v.v+v.acc*h);
+      if(v.v<0.02&&v.acc<0)v.v=0;
+    }
+    var ds=v.v*h,f=1;
+    poseAt(v.route,v.s+ds,v.lat,trial);
+    var savedPose=v.pose;v.pose=trial;
+    var blocked=false;
+    for(j=0;j<v._neighbors.length;j++){
+      var o2=v._neighbors[j];
+      if(Math.abs(o2.pose.x-trial.x)>22||Math.abs(o2.pose.z-trial.z)>22)continue;
+      if(obbGap(v,o2)<0.2){blocked=true;break}
+    }
+    if(blocked){
+      var lo=0,hi=1;
+      for(var it=0;it<7;it++){
+        var mid=(lo+hi)/2;
+        poseAt(v.route,v.s+ds*mid,v.lat,trial);
+        var ok=true;
+        for(j=0;j<v._neighbors.length;j++){
+          var o3=v._neighbors[j];
+          if(Math.abs(o3.pose.x-trial.x)>22||Math.abs(o3.pose.z-trial.z)>22)continue;
+          if(obbGap(v,o3)<0.2){ok=false;break}
+        }
+        if(ok)lo=mid;else hi=mid;
+      }
+      f=lo;
+      if(f<0.02){
+        /* lateral shift alone caused it: undo the shift */
+        poseAt(v.route,v.s,v.prevLat,trial);
+        var ok2=true;
+        for(j=0;j<v._neighbors.length;j++){
+          var o4=v._neighbors[j];
+          if(Math.abs(o4.pose.x-trial.x)>22||Math.abs(o4.pose.z-trial.z)>22)continue;
+          if(obbGap(v,o4)<0.2){ok2=false;break}
+        }
+        if(ok2){v.lat=v.prevLat;v.latVel=0;f=0}
+      }
+      if(f<0.9&&Math.abs(ds)>0.01)physStats.clamps++;
+      if(f<0.98){
+        if(v.escape>0)v.escape=0;
+        else{v.v*=0.55;v.acc=Math.min(v.acc,-1.2)}
+      }
+    }
+    v.s=wrapDist(v.s+ds*f,v.route.curveLength);
+    v.pose=savedPose;
+    poseAt(v.route,v.s,v.lat,v.pose);
+    v.t=v.s/v.route.curveLength;
+    v.speedKmh=Math.abs(v.v)/0.14;
+    v.wheelAngle+=ds*f/0.62;
+    v.braking=v.acc<-0.18||v.dwell>0;
+    v.battery=Math.max(4,v.battery-h*0.012);
+  }
+  vehicles.forEach(function(v){
+    if(v.parked&&v.status==='charging')v.battery=Math.min(100,v.battery+h*0.55);
+  });
+  /* measured separation invariant */
+  for(i=0;i<vehicles.length;i++){
+    var vi=vehicles[i],nb2=vi._neighbors||[];
+    for(j=0;j<nb2.length;j++){
+      var vj=nb2[j];if(vj._idx<=i)continue;
+      var dx2=vj.pose.x-vi.pose.x,dz2=vj.pose.z-vi.pose.z;
+      if(dx2>20||dx2<-20||dz2>20||dz2<-20)continue;
+      var g=obbGap(vi,vj);
+      if(g<physStats.minGap)physStats.minGap=g;
+      if(g<-0.002)physStats.overlaps++;
+    }
+  }
+}
+function stepPhysics(simDt){
+  if(!physReady||simDt<=0)return;
+  var steps=Math.max(1,Math.ceil(simDt/(1/20)));
+  var h=simDt/steps;
+  for(var i=0;i<steps;i++)physSubstep(h);
+}
+/* headless verification hooks (also handy in devtools) */
+window.__physics={
+  step:function(seconds){
+    var remaining=seconds;
+    while(remaining>0){var c=Math.min(remaining,0.25);stepPhysics(c);remaining-=c}
+    positionVehicles(0);
+    return this.stats();
+  },
+  resetStats:function(){
+    physStats={minGap:Infinity,overlaps:0,clamps:0,yieldEvents:0,creeps:0,escapes:0,clearings:0};
+  },
+  stats:function(){
+    var moving=vehicles.filter(function(v){return !v.parked});
+    var avg=moving.reduce(function(s,v){return s+Math.abs(v.v)},0)/moving.length/0.14;
+    return{simTime:Math.round(physTime*10)/10,
+      minGap:physStats.minGap===Infinity?null:Math.round(physStats.minGap*100)/100,
+      overlaps:physStats.overlaps,clamps:physStats.clamps,
+      yieldEvents:physStats.yieldEvents,creeps:physStats.creeps,escapes:physStats.escapes,clearings:physStats.clearings,
+      avgSpeedKmh:Math.round(avg*10)/10,
+      stopped:moving.filter(function(v){return Math.abs(v.v)<0.05&&v.dwell<=0}).length,
+      dwelling:moving.filter(function(v){return v.dwell>0}).length,
+      zones:conflictZones.length};
+  },
+  snapshot:function(){
+    return vehicles.map(function(v){
+      var nearest=null,nearestGap=Infinity;
+      vehicles.forEach(function(o){
+        if(o===v)return;
+        var g=obbGap(v,o);
+        if(g<nearestGap){nearestGap=g;nearest=o.id}
+      });
+      v._nearest=nearest;v._nearestGap=Math.round(nearestGap*100)/100;
+      return{id:v.id,type:v.type,speedKmh:Math.round(v.speedKmh),traffic:v.traffic,
+        x:Math.round(v.pose.x*10)/10,z:Math.round(v.pose.z*10)/10,
+        leaderGap:v.leaderGap===Infinity?null:Math.round(v.leaderGap*10)/10,
+        yieldWait:Math.round(v.yieldWait*10)/10,lat:Math.round(v.lat*100)/100,
+        acc:Math.round(v.acc*100)/100,dwell:Math.round(v.dwell*10)/10,nearest:v._nearest,nearestGap:v._nearestGap};
+    });
+  }
+};
+
+
 /* ---- vehicles ---- */
-var pickMeshes=[];
+var pickMeshes=[],geoCache={},sharedMats=null;
+function cachedGeo(key,make){return geoCache[key]||(geoCache[key]=make())}
 function roundedBox(w,h,d,r){
   if(THREE.RoundedBoxGeometry)return new THREE.RoundedBoxGeometry(w,h,d,2,r);
   return new THREE.BoxGeometry(w,h,d);
@@ -1562,20 +2212,27 @@ function roundedBox(w,h,d,r){
 function buildVehicleMesh(v){
   var meta=TYPE_META[v.type];
   var g=new THREE.Group();
-  var bodyMat=new THREE.MeshStandardMaterial({color:meta.body,roughness:0.42,metalness:0.25});
+  if(!sharedMats)sharedMats={
+    glass:new THREE.MeshStandardMaterial({color:0x10233c,roughness:0.15,metalness:0.5,emissive:0x0e2c40,emissiveIntensity:0.7}),
+    dark:new THREE.MeshStandardMaterial({color:0x141e30,roughness:0.9}),
+    roof:sharedMats.roof,
+    box:sharedMats.box,
+    pod:sharedMats.pod,
+    body:{},stripe:{}};
+  var bodyMat=sharedMats.body[v.type]||(sharedMats.body[v.type]=
+    new THREE.MeshStandardMaterial({color:meta.body,roughness:0.42,metalness:0.25}));
   v.bodyMat=bodyMat;
-  var glassMat=new THREE.MeshStandardMaterial({color:0x10233c,roughness:0.15,metalness:0.5,emissive:0x0e2c40,emissiveIntensity:0.7});
-  var darkMat=new THREE.MeshStandardMaterial({color:0x141e30,roughness:0.9});
+  var glassMat=sharedMats.glass,darkMat=sharedMats.dark;
   if(v.type==='truck'){
     var cab=new THREE.Mesh(roundedBox(3.2,2.9,meta.wid,0.35),bodyMat);
     cab.position.set(meta.len/2-1.7,1.95,0);cab.castShadow=true;g.add(cab);
     var cabGlass=new THREE.Mesh(new THREE.BoxGeometry(2.6,1.1,meta.wid+0.08),glassMat);
     cabGlass.position.set(meta.len/2-1.6,2.75,0);g.add(cabGlass);
     var box=new THREE.Mesh(roundedBox(meta.len-3.6,3.1,meta.wid+0.15,0.15),
-      new THREE.MeshStandardMaterial({color:0xe4ebf3,roughness:0.6,metalness:0.1}));
+      sharedMats.box);
     box.position.set(-1.9,2.15,0);box.castShadow=true;g.add(box);
     var stripe=new THREE.Mesh(new THREE.BoxGeometry(meta.len-3.7,0.55,meta.wid+0.22),
-      new THREE.MeshBasicMaterial({color:meta.stripe}));
+      (sharedMats.stripe[v.type]||(sharedMats.stripe[v.type]=new THREE.MeshBasicMaterial({color:meta.stripe}))));
     stripe.position.set(-1.9,1.35,0);g.add(stripe);
     box.userData.vid=v.id;pickMeshes.push(box);
     cab.userData.vid=v.id;pickMeshes.push(cab);
@@ -1585,10 +2242,10 @@ function buildVehicleMesh(v){
     var glass=new THREE.Mesh(new THREE.BoxGeometry(meta.len*0.9,1.05,meta.wid+0.09),glassMat);
     glass.position.y=meta.h-0.95;g.add(glass);
     var stripe2=new THREE.Mesh(new THREE.BoxGeometry(meta.len*0.94,0.4,meta.wid+0.1),
-      new THREE.MeshBasicMaterial({color:meta.stripe}));
+      (sharedMats.stripe[v.type]||(sharedMats.stripe[v.type]=new THREE.MeshBasicMaterial({color:meta.stripe}))));
     stripe2.position.y=1.15;g.add(stripe2);
     var roof=new THREE.Mesh(roundedBox(meta.len*0.82,0.35,meta.wid*0.8,0.15),
-      new THREE.MeshStandardMaterial({color:0xc9d6e4,roughness:0.55,metalness:0.3}));
+      sharedMats.roof);
     roof.position.y=meta.h+0.12;g.add(roof);
     body.userData.vid=v.id;pickMeshes.push(body);
     if(v.type==='tram'){
@@ -1603,20 +2260,22 @@ function buildVehicleMesh(v){
     }
     if(v.type==='bus'){
       var pod=new THREE.Mesh(new THREE.BoxGeometry(3.4,0.5,1.9),
-        new THREE.MeshStandardMaterial({color:0x8a97ad,roughness:0.6}));
+        sharedMats.pod);
       pod.position.set(-1,meta.h+0.4,0);g.add(pod);
     }
   }
   /* wheels */
-  var wheelGeo=new THREE.CylinderGeometry(0.62,0.62,0.45,12);
+  var wheelGeo=cachedGeo('wheel',function(){return new THREE.CylinderGeometry(0.62,0.62,0.45,12)});
   var wx=meta.len/2-1.7;
+  v.wheels=[];
   [[wx,meta.wid/2-0.1],[wx,-meta.wid/2+0.1],[-wx,meta.wid/2-0.1],[-wx,-meta.wid/2+0.1]].forEach(function(o){
     var wheel=new THREE.Mesh(wheelGeo,darkMat);
-    wheel.rotation.x=Math.PI/2;wheel.position.set(o[0],0.62,o[1]);g.add(wheel);
+    wheel.rotation.order='ZXY';wheel.rotation.x=Math.PI/2;
+    wheel.position.set(o[0],0.62,o[1]);g.add(wheel);v.wheels.push(wheel);
   });
   /* headlights + tail lights */
   var hlMat=new THREE.MeshBasicMaterial({color:0xfff3c4});
-  var tlMat=new THREE.MeshBasicMaterial({color:0xff5040});
+  var tlMat=new THREE.MeshBasicMaterial({color:0x8a1f18});v.tlMat=tlMat;
   [-0.85,0.85].forEach(function(off){
     var hl=new THREE.Mesh(new THREE.BoxGeometry(0.18,0.34,0.5),hlMat);
     hl.position.set(meta.len/2+0.02,1.35,off*(meta.wid/3));g.add(hl);
@@ -1625,7 +2284,7 @@ function buildVehicleMesh(v){
   });
   /* status beacon */
   var beaconColor=v.status==='delayed'?0xffb43a:v.status==='maintenance'?0xff5040:v.status==='charging'?0x3fd8ec:0x52d273;
-  var beacon=new THREE.Mesh(new THREE.SphereGeometry(0.34,10,10),
+  var beacon=new THREE.Mesh(cachedGeo('beacon',function(){return new THREE.SphereGeometry(0.34,10,10)}),
     new THREE.MeshBasicMaterial({color:beaconColor}));
   beacon.position.y=meta.h+0.85;g.add(beacon);
   v.beacon=beacon;
@@ -1664,18 +2323,23 @@ function updateSelectionMarker(){
   }
   lastSelPos=null;
 }
-var _pt=THREE_OK?new THREE.Vector3():null,_tan=THREE_OK?new THREE.Vector3():null;
 function positionVehicles(dt){
   vehicles.forEach(function(v){
-    if(!v.group)return;
-    if(v.parked){
-      v.group.position.set(v.parked.x,0,v.parked.z);
-      return;
+    if(!v.group||!v.pose)return;
+    v.group.position.set(v.pose.x,0,v.pose.z);
+    var yaw=Math.atan2(-v.pose.fz,v.pose.fx);
+    if(!v.parked)yaw-=Math.atan2(v.latVel,Math.max(Math.abs(v.v),1.6))*0.55;
+    v.group.rotation.y=yaw;
+    /* body pitch under acceleration/braking, slight roll while steering */
+    v.group.rotation.z=v.parked?0:clampN(v.acc*0.02,-0.035,0.03);
+    v.group.rotation.x=v.parked?0:clampN(-v.latVel*0.03,-0.03,0.03);
+    if(v.wheels)v.wheels.forEach(function(w){w.rotation.z=-v.wheelAngle});
+    if(v.tlMat){
+      if(v.braking)v.tlMat.color.setRGB(2.2,0.18,0.12);
+      else v.tlMat.color.setRGB(0.55,0.07,0.05);
     }
-    var curve=v.route.curve;if(!curve)return;
-    curve.getPointAt(v.t,_pt);curve.getTangentAt(v.t,_tan);
-    v.group.position.set(_pt.x,0,_pt.z);
-    v.group.rotation.y=Math.atan2(-_tan.z,_tan.x);
+    if(v.beacon&&v.status==='delayed')
+      v.beacon.material.color.setHex(Math.sin(physTime*8)>0?0xffb43a:0x7a5200);
   });
   var v=selected();
   if(v&&v.group&&selRing){
@@ -1708,7 +2372,7 @@ function flyToVehicle(v){
 function flyToBookmark(name){
   if(!camera)return;
   var m=window.innerWidth<700?1.35:1;
-  if(name==='overview')flyTo(new THREE.Vector3(136*m,162*m,204*m),new THREE.Vector3(0,0,-4));
+  if(name==='overview')flyTo(new THREE.Vector3(166*m,198*m,249*m),new THREE.Vector3(0,0,-4));
   if(name==='depot')flyTo(new THREE.Vector3(-38,52,104),new THREE.Vector3(-78,2,52));
   if(name==='port')flyTo(new THREE.Vector3(34,58,-6),new THREE.Vector3(-24,4,-50));
 }
@@ -1738,25 +2402,7 @@ function tick(){
     var dt=Math.min(clock3.getDelta(),0.05);
     var simDt=state.playing?dt*state.speed:0;
     if(simDt>0){
-      state.simMinutes+=simDt*0.2; /* 1 real sec = 12 sim sec at 1x */
-      state.energyKwh+=simDt*1.9;
-      vehicles.forEach(function(v){
-        if(v.parked){
-          if(v.status==='charging')v.battery=Math.min(100,v.battery+simDt*0.55);
-          return;
-        }
-        /* gentle speed variation + slow near stops */
-        var stopPhase=(v.t*v.route.stops.length)%1;
-        var nearStop=Math.min(stopPhase,1-stopPhase)<0.045;
-        var goal=v.targetSpeed*(nearStop?0.32:1)*(v.status==='delayed'?0.72:1)
-                 *(0.9+0.1*Math.sin(performance.now()*0.0004+v.phase));
-        v.speedKmh+=(goal-v.speedKmh)*Math.min(1,simDt*0.7);
-        var dist=v.speedKmh*0.14*simDt;
-        v.t=(v.t+dist/v.route.curveLength)%1;
-        v.battery=Math.max(4,v.battery-simDt*0.012);
-        if(v.beacon&&v.status==='delayed')
-          v.beacon.material.color.setHex(Math.sin(performance.now()*0.008)>0?0xffb43a:0x7a5200);
-      });
+      stepPhysics(simDt); /* IDM traffic physics, substepped at 1/20s */
       if(ship){ship.position.x+=simDt*1.6;if(ship.position.x>210)ship.position.x=-210;
         ship.position.y=Math.sin(performance.now()*0.0008)*0.25}
       craneBooms.forEach(function(b,i){b.rotation.y=Math.sin(performance.now()*0.00022+i*2.1)*0.16});
