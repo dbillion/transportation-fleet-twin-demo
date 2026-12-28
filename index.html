@@ -445,19 +445,42 @@ aside.right{border-left:1px solid var(--line)}
 .overlay.dayctl{flex-wrap:wrap;justify-content:flex-end;max-width:calc(100% - 24px)}
 #watchBtn{border-color:rgba(255,180,58,.65);color:var(--amber)}
 #watchBtn:hover,#watchBtn:focus-visible{border-color:var(--amber);background:rgba(255,180,58,.14);outline:none}
-.wt-hint{position:absolute;right:12px;bottom:12px;z-index:11;display:flex;align-items:stretch;
-  background:rgba(9,17,31,.94);border:1px solid rgba(255,180,58,.6);border-radius:999px;
-  box-shadow:0 8px 28px rgba(0,0,0,.45);backdrop-filter:blur(6px)}
+/* Floating walkthrough pill: fixed above the mobile panel/bottom sheet
+   AND above the Driver.js tour overlay/popover (z 10000 / 1e9), so the
+   video entry point is never hidden or tap-blocked by the tour.
+   Shown only after Enter/Skip; hidden again while the splash replays. */
+#wtPill{display:none;position:fixed;right:14px;z-index:1000000001;align-items:center;gap:9px;
+  bottom:calc(18px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));
+  min-height:54px;padding:0 22px;border:1px solid var(--amber);border-radius:999px;
+  background:var(--amber);color:#131a29;font-size:15.5px;font-weight:700;letter-spacing:.01em;
+  box-shadow:0 12px 34px rgba(0,0,0,.55);pointer-events:auto}
+#wtPill.show{display:inline-flex}
+#wtPill:hover,#wtPill:focus-visible{background:#ffc45e;outline:2px solid var(--cyan);outline-offset:2px}
+#wtPill .wt-pill-play{font-size:13px;line-height:1}
+/* Hint: fixed (not trapped in the map), above the pill and the tour. */
+.wt-hint{position:fixed;right:14px;z-index:1000000001;display:none;align-items:stretch;
+  bottom:calc(84px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));
+  background:rgba(9,17,31,.96);border:1px solid rgba(255,180,58,.65);border-radius:999px;
+  box-shadow:0 8px 28px rgba(0,0,0,.5);backdrop-filter:blur(6px);pointer-events:auto}
+.wt-hint.show{display:flex}
 .wt-hint[hidden]{display:none}
 .wt-hint button{display:inline-flex;align-items:center;gap:7px;font-family:var(--mono);font-size:11px;
-  letter-spacing:.06em;color:var(--ink);padding:10px 6px 10px 14px;min-height:42px;border-radius:999px}
+  letter-spacing:.06em;color:var(--ink);padding:10px 6px 10px 14px;min-height:44px;border-radius:999px;pointer-events:auto}
 .wt-hint button svg{color:var(--amber);flex:none}
 .wt-hint .wt-hint-x{padding:10px 13px 10px 6px;color:var(--muted);font-size:16px;line-height:1}
 .wt-hint button:hover,.wt-hint button:focus-visible{color:var(--amber);outline:none}
-@media (max-width:980px){.wt-hint{bottom:64px}}
-@media (min-width:981px){.wt-hint{bottom:172px}}
-.wt-modal{position:fixed;inset:0;z-index:9500;display:grid;place-items:center;padding:14px;
-  padding-bottom:max(14px,env(safe-area-inset-bottom,0px),var(--bottom-padding,0px))}
+/* Driver.js sets .driver-active *{pointer-events:none}; the pill, hint
+   and modal must stay tappable above the tour overlay. */
+.driver-active #wtPill,.driver-active #wtHint,.driver-active #wtHint button{pointer-events:auto}
+.driver-active .wt-modal,.driver-active .wt-modal *{pointer-events:auto}
+@media (max-width:980px){
+  /* above the 38dvh panel + 46px mobile tabs and clear of the sim
+     controls row (pause / speed) at the map's bottom-left */
+  #wtPill{bottom:calc(38dvh + 108px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
+  .wt-hint{bottom:calc(38dvh + 172px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
+}
+.wt-modal{position:fixed;inset:0;z-index:1000000002;display:grid;place-items:center;padding:14px;
+  padding-bottom:max(14px,env(safe-area-inset-bottom,0px),var(--bottom-padding,0px));pointer-events:auto}
 .wt-modal[hidden]{display:none}
 .wt-backdrop{position:absolute;inset:0;background:rgba(3,6,12,.86);backdrop-filter:blur(4px)}
 .wt-card{position:relative;background:var(--panel);border:1px solid var(--line2);border-radius:6px;
@@ -471,10 +494,21 @@ aside.right{border-left:1px solid var(--line)}
 .wt-stage{position:relative;background:#04070e;border-radius:4px;overflow:hidden}
 #wtVideo{display:block;width:min(92vw,430px,calc((100dvh - 168px)*9/16));aspect-ratio:9/16;
   max-height:calc(100dvh - 168px);object-fit:contain;background:#04070e}
-.wt-loading{position:absolute;left:50%;bottom:52px;transform:translateX(-50%);white-space:nowrap;
-  font-family:var(--mono);font-size:10.5px;letter-spacing:.12em;color:var(--ink);
-  background:rgba(9,17,31,.9);border:1px solid var(--line2);padding:8px 12px;border-radius:999px}
+.wt-loading{position:absolute;inset:0;display:none;flex-direction:column;align-items:center;
+  justify-content:center;gap:14px;background:rgba(4,7,14,.55);color:var(--ink);
+  text-align:center;padding:20px}
+.wt-loading.show{display:flex}
 .wt-loading[hidden]{display:none}
+.wt-loading .wt-spinner{width:42px;height:42px;border-radius:50%;flex:none;
+  border:4px solid rgba(233,239,248,.28);border-top-color:var(--amber);
+  animation:wtSpin .8s linear infinite}
+.wt-loading.tap{cursor:pointer}
+.wt-loading.tap .wt-spinner{display:none}
+.wt-loading p{margin:0;font-family:var(--mono);font-size:12px;letter-spacing:.1em;
+  text-transform:uppercase;line-height:1.6}
+.wt-loading .wt-progress{display:block;color:var(--muted);letter-spacing:.06em;
+  text-transform:none;font-size:12.5px;margin-top:4px}
+@keyframes wtSpin{to{transform:rotate(360deg)}}
 .wt-error{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;
   gap:12px;text-align:center;padding:24px;background:rgba(4,7,14,.94)}
 .wt-error[hidden]{display:none}
@@ -482,7 +516,10 @@ aside.right{border-left:1px solid var(--line)}
 .wt-error button{background:var(--amber);color:#131a29;font-family:var(--mono);font-size:12px;font-weight:700;
   letter-spacing:.12em;padding:12px 26px;border-radius:3px;min-height:46px}
 .wt-error button:hover,.wt-error button:focus-visible{background:#ffc45e;outline:2px solid var(--cyan);outline-offset:2px}
-@media (prefers-reduced-motion:reduce){.wt-hint,.wt-modal{transition:none}}
+@media (prefers-reduced-motion:reduce){
+  .wt-hint,.wt-modal{transition:none}
+  .wt-loading .wt-spinner{animation-duration:2.4s}
+}
 </style>
 </head>
 <body>
@@ -890,13 +927,6 @@ window.__splash=(function(){
       <div><i style="background:#ff8a5c"></i>Port shuttle</div>
       <div><i style="background:#ff5040"></i>Brake lights = slowing / yielding</div>
     </div>
-    <div class="wt-hint" id="wtHint" hidden>
-      <button id="wtHintBtn" type="button">
-        <svg width="12" height="12" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M6 4l14 8-14 8z"/></svg>
-        Watch 84s walkthrough
-      </button>
-      <button class="wt-hint-x" id="wtHintClose" type="button" aria-label="Dismiss walkthrough hint">&times;</button>
-    </div>
     <div class="hint" id="mapHint">DRAG TO ORBIT · TAP A VEHICLE</div>
     <div class="errtoast" id="errToast" role="alert"></div>
     <div class="fallback" id="fallback">
@@ -923,6 +953,16 @@ window.__splash=(function(){
     <p class="foot-note">Põhja Transit is a fictional operator. Every vehicle, route and reading on this page is simulated for demonstration — connect a real AVL / GTFS-RT feed to run it live.</p>
   </aside>
 </main>
+<button type="button" id="wtPill" aria-label="Watch walkthrough, 84 seconds" aria-haspopup="dialog"><span class="wt-pill-play" aria-hidden="true">&#9654;</span>Watch walkthrough</button>
+
+<div class="wt-hint" id="wtHint" role="status" hidden>
+  <button id="wtHintBtn" type="button">
+    <svg width="12" height="12" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M6 4l14 8-14 8z"/></svg>
+    Watch 84s walkthrough
+  </button>
+  <button class="wt-hint-x" id="wtHintClose" type="button" aria-label="Dismiss walkthrough hint">&times;</button>
+</div>
+
 <div class="wt-modal" id="wtModal" hidden role="dialog" aria-modal="true" aria-labelledby="wtTitle">
   <div class="wt-backdrop" id="wtBackdrop"></div>
   <div class="wt-card">
@@ -935,7 +975,10 @@ window.__splash=(function(){
     </div>
     <div class="wt-stage">
       <video id="wtVideo" preload="none" controls playsinline aria-label="Pohja Transit Fleet Twin walkthrough video, 84 seconds"></video>
-      <div class="wt-loading" id="wtLoading" hidden>LOADING WALKTHROUGH&hellip;</div>
+      <div class="wt-loading" id="wtLoading" role="status" aria-live="polite" hidden>
+        <span class="wt-spinner" aria-hidden="true"></span>
+        <p><span id="wtLoadingText">Loading walkthrough&hellip;</span><span class="wt-progress" id="wtProgress"></span></p>
+      </div>
       <div class="wt-error" id="wtError" hidden>
         <p>The walkthrough video could not be loaded here. Check your connection and try again &mdash; the live twin keeps running either way.</p>
         <button id="wtRetry" type="button">RETRY</button>
@@ -7904,211 +7947,346 @@ window.__fleetTwin={
 
 /* ================= walkthrough video (lazy load) =================
    Nothing is requested while the splash/onboarding is up: the <video>
-   ships with preload="none" and no src/poster. Only after the user
-   enters (Enter/Skip) do we, on idle, point it at the file and preload
-   metadata — skipped entirely on data-saver / 2G. Tapping WALKTHROUGH
-   always loads + plays on that gesture. Candidate chain so the same
-   page works everywhere: walkthrough.mp4 (Muse preview),
-   walkthrough.mp4 beside the page, then walkthrough.mp4.b64 — the
-   GitHub Pages push tool accepts UTF-8 text only, so the binary
-   travels as base64 text and is decoded to a Blob here, at the same
-   lazy trigger points, never before the splash. A single .b64 is
-   ~5.4MB of text and can exceed the push size limit, so if it fails
-   we fetch sequential parts walkthrough.mp4.b64.001, .002, ...
-   until a 404 (max 20 parts), concatenate them in order, and decode
-   the joined text the same way. Poster likewise: assets/ jpg, jpg
-   beside the page, walkthrough-poster.jpg.b64 (single file is fine). */
-var WT_SOURCES=['walkthrough.mp4','walkthrough.mp4'];
-var WT_B64='walkthrough.mp4.b64';
-var WT_POSTERS=['walkthrough-poster.jpg','walkthrough-poster.jpg'];
-var WT_POSTER_B64='walkthrough-poster.jpg.b64';
+   ships with preload="none" and no src/poster, and the pill/hint stay
+   hidden. Only after the user enters (Enter/Skip) does the floating
+   pill appear and, on idle, the video preload metadata — skipped
+   entirely on data-saver / 2G / slow-2g. Tapping the pill, the hint or
+   WATCH WALKTHROUGH always loads + plays unmuted on that gesture, and
+   destroys the guided tour first so the modal opens cleanly. The pill
+   and hint are position:fixed above the panel/bottom sheet and above
+   the Driver.js overlay/popover, so the tour can never hide them.
+
+   Source strategies, in order (same proven chain as the real-estate
+   demo; a media-element error falls through to the next):
+     0. walkthrough.mp4 (Muse preview binary)
+     1. walkthrough.mp4.b64.001 … .007 fetched IN PARALLEL (GitHub
+        Pages: the push tool accepts UTF-8 text only, so the binary
+        ships as base64 split parts), concatenated and decoded in
+        chunks to a Blob played via an object URL. Exactly 7 parts;
+        a gap is an error, never a silently truncated video.
+     2. walkthrough.mp4 beside the page, set directly (fallback).
+     3. walkthrough.mp4.b64 single file (last resort).
+   The poster resolves the same way (assets binary via an Image probe,
+   then single .b64, then the binary beside the page). No base64 data
+   is embedded in this page; relative paths only. */
+var WT_PART_COUNT=7;
 var WT_HINT_KEY='pohja-walkthrough-hint-v1';
-var wtIdx=0,wtStarted=false,wtFailed=false,wtOpen=false,wtPosterSet=false,wtScheduled=false;
-var wtBlobUrl=null,wtGen=0;
+var wtEntered=false,wtOpen=false,wtPreloadScheduled=false,wtHintTimer=null,wtHintHideTimer=null;
+var wtLastFocus=null,wtResolvedSrc=null,wtResolvingSrc=null,wtStrategyIndex=-1,wtSrcIsBlob=false;
+var wtPosterDone=false,wtResolvingPoster=null,wtLoadGeneration=0,wtTapToPlay=false;
+var WT_STRATEGIES=4; /* video strategies 0..3, see header comment */
 function wtVideoEl(){return $('wtVideo')}
 function wtHintSeen(){try{return window.localStorage.getItem(WT_HINT_KEY)==='done'}catch(e){return false}}
 function wtMarkHint(){try{window.localStorage.setItem(WT_HINT_KEY,'done')}catch(e){}}
-function wtHideHint(mark){var h=$('wtHint');if(h)h.hidden=true;if(mark)wtMarkHint()}
-function wtB64ToBlob(text,type){
-  var clean=String(text).replace(/\s+/g,''),parts=[],CHUNK=32768; /* multiple of 4: never splits a quartet */
+function wtHideHint(mark){
+  var h=$('wtHint');
+  if(h){h.classList.remove('show');h.hidden=true}
+  if(wtHintTimer){clearTimeout(wtHintTimer);wtHintTimer=null}
+  if(wtHintHideTimer){clearTimeout(wtHintHideTimer);wtHintHideTimer=null}
+  if(mark)wtMarkHint();
+}
+/* ---- loading state ---- */
+function wtShowLoading(text,progress){
+  wtTapToPlay=false;
+  var l=$('wtLoading');
+  if(!l)return;
+  l.classList.remove('tap');
+  $('wtLoadingText').textContent=text||'Loading walkthrough…';
+  $('wtProgress').textContent=progress||'';
+  if(wtOpen){l.hidden=false;l.classList.add('show')}
+}
+function wtSetProgress(progress){
+  var l=$('wtLoading');
+  if(l&&l.classList.contains('show'))$('wtProgress').textContent=progress||'';
+}
+function wtHideLoading(){
+  var l=$('wtLoading');
+  if(l){l.classList.remove('show');l.hidden=true}
+  wtTapToPlay=false;
+}
+function wtShowTapToPlay(){
+  wtTapToPlay=true;
+  var l=$('wtLoading');
+  if(!l)return;
+  l.classList.add('tap');
+  $('wtLoadingText').textContent='▶ Tap to play';
+  $('wtProgress').textContent='with sound';
+  l.hidden=false;l.classList.add('show');
+}
+function wtShowError(show){
+  var e=$('wtError');
+  if(e)e.hidden=!show;
+  if(show)wtHideLoading();
+}
+/* Chunked base64 -> Blob (chunk length is a multiple of 4, so only the
+   final chunk can carry padding). Magic bytes are checked so a 404
+   HTML page saved as .b64 fails cleanly instead of as garbage. */
+function wtDecodeB64(text,mime,kind){
+  var clean=String(text).replace(/\s+/g,'');
+  if(!clean)throw new Error('empty .b64');
+  var parts=[],CHUNK=32768;
   for(var i=0;i<clean.length;i+=CHUNK){
     var bin=window.atob(clean.slice(i,i+CHUNK));
     var bytes=new Uint8Array(bin.length);
     for(var j=0;j<bin.length;j++)bytes[j]=bin.charCodeAt(j);
     parts.push(bytes);
   }
-  return new Blob(parts,{type:type});
+  var head=parts[0];
+  if(kind==='video'){
+    var ftyp=head.length>8&&String.fromCharCode(head[4],head[5],head[6],head[7])==='ftyp';
+    if(!ftyp)throw new Error('not an mp4');
+  }else if(head.length<2||head[0]!==0xFF||head[1]!==0xD8){
+    throw new Error('not a jpeg');
+  }
+  return new Blob(parts,{type:mime});
 }
-function wtFetchB64Text(url){
+function wtProbeImage(url){
+  return new Promise(function(resolve){
+    var img=new Image();
+    img.onload=function(){resolve(true)};
+    img.onerror=function(){resolve(false)};
+    img.src=url;
+  });
+}
+function wtPaint(){
+  return new Promise(function(resolve){
+    if(window.requestAnimationFrame)window.requestAnimationFrame(function(){setTimeout(resolve,0)});
+    else setTimeout(resolve,0);
+  });
+}
+function wtFetchB64(url,mime,kind,quiet){
   return fetch(url).then(function(r){
-    if(!r.ok){var e=new Error('HTTP '+r.status);e.status=r.status;throw e}
+    if(!r.ok)throw new Error(url+' '+r.status);
     return r.text();
-  });
-}
-function wtB64TextToUrl(text,type){
-  if(!text||text.length<64)throw new Error('empty base64 payload');
-  return URL.createObjectURL(wtB64ToBlob(text,type));
-}
-function wtFetchB64(url,type){
-  return wtFetchB64Text(url).then(function(text){return wtB64TextToUrl(text,type)});
-}
-/* Split base64: walkthrough.mp4.b64.001, .002, ... fetched strictly in
-   order until a part 404s (that ends the sequence) or 20 parts are in.
-   Any other HTTP error aborts rather than decoding a truncated file,
-   and a 404 on .001 means there are no parts at all. Parts are joined
-   as text before decoding, so a split mid-quartet is harmless. */
-function wtFetchB64Parts(gen){
-  var texts=[];
-  function next(n){
-    if(gen!==wtGen)throw new Error('superseded');
-    if(n>20)return Promise.resolve(texts.join(''));
-    var suffix=('00'+n).slice(-3);
-    return wtFetchB64Text(WT_B64+'.'+suffix).then(function(text){
-      if(!text)throw new Error('empty base64 part '+suffix);
-      texts.push(text);
-      return next(n+1);
-    },function(err){
-      if(err&&err.status===404&&texts.length)return texts.join('');
-      throw err;
+  }).then(function(text){
+    if(!quiet)wtShowLoading('Preparing video…');
+    return wtPaint().then(function(){
+      return URL.createObjectURL(wtDecodeB64(text,mime,kind));
     });
-  }
-  return Promise.resolve().then(function(){return next(1)})
-    .then(function(text){return wtB64TextToUrl(text,'video/mp4')});
-}
-function wtSetPoster(){
-  if(wtPosterSet)return;wtPosterSet=true;
-  var v=wtVideoEl();if(!v)return;
-  var img=new Image(),step=0;
-  img.onload=function(){v.poster=WT_POSTERS[step]};
-  img.onerror=function(){
-    if(step<WT_POSTERS.length-1){step++;img.src=WT_POSTERS[step];return}
-    wtFetchB64(WT_POSTER_B64,'image/jpeg').then(function(url){v.poster=url})
-      .catch(function(){/* no poster: video still plays */});
-  };
-  img.src=WT_POSTERS[0];
-}
-function wtFail(){
-  wtFailed=true;wtStarted=false;
-  if(wtOpen)wtShowError(true); /* background failure stays silent */
-}
-function wtLoadB64(){
-  var v=wtVideoEl();if(!v)return;
-  if(wtBlobUrl){v.src=wtBlobUrl;v.load();if(wtOpen)wtPlay();return}
-  var gen=wtGen;
-  if(wtOpen)$('wtLoading').hidden=false;
-  wtFetchB64(WT_B64,'video/mp4').catch(function(err){
-    if(gen!==wtGen)throw err; /* a Retry superseded this load */
-    return wtFetchB64Parts(gen); /* single .b64 too big/absent: try parts */
-  }).then(function(url){
-    wtBlobUrl=url;
-    if(gen!==wtGen||wtIdx<2)return; /* a Retry superseded this load */
-    v.src=url;v.load();
-    if(wtOpen)wtPlay();
-  }).catch(function(){
-    if(gen===wtGen)wtFail();
   });
 }
-function wtEnsureSrc(wantPlay){
-  var v=wtVideoEl();if(!v)return;
-  wtSetPoster();
-  if(wtFailed&&!wantPlay)return;
-  if(!wtStarted){
-    wtStarted=true;wtFailed=false;
-    v.preload=wantPlay?'auto':'metadata';
-    v.src=WT_SOURCES[wtIdx];
-    v.load();
-  }else if(wantPlay&&v.preload!=='auto'){
-    v.preload='auto';
+/* Split parts, fetched in parallel (count known: WT_PART_COUNT).
+   All 7 must arrive as valid base64: a missing part with later parts
+   present is a gap, and a short split is truncated — both errors. */
+function wtFetchB64Parts(){
+  var done=0;
+  wtSetProgress('Fetching video in '+WT_PART_COUNT+' parts…');
+  var jobs=[];
+  for(var n=1;n<=WT_PART_COUNT;n++){
+    (function(n){
+      var suffix=('00'+n).slice(-3);
+      jobs.push(fetch('walkthrough.mp4.b64.'+suffix).then(function(r){
+        if(!r.ok)return null;
+        return r.text();
+      }).then(function(text){
+        done++;
+        wtSetProgress('Downloaded '+done+' of '+WT_PART_COUNT+' parts');
+        if(text===null||!/^[A-Za-z0-9+/=\s]+$/.test(text)||!/\S/.test(text))return null;
+        return text;
+      },function(){done++;wtSetProgress('Downloaded '+done+' of '+WT_PART_COUNT+' parts');return null}));
+    })(n);
   }
+  return Promise.all(jobs).then(function(texts){
+    for(var i=0;i<texts.length;i++){
+      if(texts[i]===null)throw new Error('missing .b64 part '+(i+1)+' of '+WT_PART_COUNT);
+    }
+    wtShowLoading('Preparing video…','Decoding '+texts.length+' parts');
+    return wtPaint().then(function(){
+      return URL.createObjectURL(wtDecodeB64(texts.join(''),'video/mp4','video'));
+    });
+  });
 }
-function wtShowError(show){
-  var e=$('wtError'),l=$('wtLoading');
-  if(e)e.hidden=!show;
-  if(l&&show)l.hidden=true;
+/* One video strategy. Resolves {src,index,isBlob} or rejects. Direct
+   files are handed to the <video> unprobed: if the file is missing or
+   undecodable, the video error handler falls through to the next. */
+function wtResolveStrategy(index){
+  if(index===0)return Promise.resolve({src:'walkthrough.mp4',index:0,isBlob:false});
+  if(index===1){
+    return wtFetchB64Parts().then(function(src){return{src:src,index:1,isBlob:true}});
+  }
+  if(index===2)return Promise.resolve({src:'walkthrough.mp4',index:2,isBlob:false});
+  return wtFetchB64('walkthrough.mp4.b64','video/mp4','video')
+    .then(function(src){return{src:src,index:3,isBlob:true}});
+}
+function wtResolveFrom(index){
+  if(index>=WT_STRATEGIES)return Promise.reject(new Error('no source'));
+  return wtResolveStrategy(index).catch(function(){return wtResolveFrom(index+1)});
+}
+function wtEnsurePoster(){
+  if(wtPosterDone||wtResolvingPoster)return;
+  var v=wtVideoEl();if(!v)return;
+  wtResolvingPoster=wtProbeImage('walkthrough-poster.jpg').then(function(ok){
+    if(ok)return 'walkthrough-poster.jpg';
+    return wtFetchB64('walkthrough-poster.jpg.b64','image/jpeg','poster',true)
+      .catch(function(){
+        return wtProbeImage('walkthrough-poster.jpg').then(function(ok2){
+          if(!ok2)throw new Error('no poster');
+          return 'walkthrough-poster.jpg';
+        });
+      });
+  }).then(function(src){
+    wtPosterDone=true;
+    if(!v.getAttribute('poster'))v.setAttribute('poster',src);
+  }).catch(function(){/* poster is decorative: play without it */})
+    .then(function(){wtResolvingPoster=null});
+}
+/* Resolves true once a src is set on the <video>, false on failure
+   (the caller / modal then shows the Retry UI). */
+function wtEnsureSrc(preload){
+  var v=wtVideoEl();if(!v)return Promise.resolve(false);
+  wtEnsurePoster();
+  if(v.getAttribute('src')){
+    if(preload==='auto')v.preload='auto';
+    return Promise.resolve(true);
+  }
+  if(!wtResolvingSrc){
+    var generation=wtLoadGeneration,pending;
+    wtShowLoading('Loading walkthrough…');
+    pending=wtResolvingSrc=wtResolveFrom(wtStrategyIndex+1)
+      .then(function(found){
+        if(generation!==wtLoadGeneration)return false;
+        wtResolvedSrc=found.src;wtStrategyIndex=found.index;wtSrcIsBlob=found.isBlob;
+        v.preload=preload;
+        v.setAttribute('src',found.src);
+        v.load();
+        return true;
+      })
+      .catch(function(){
+        if(generation===wtLoadGeneration&&wtOpen)wtShowError(true);
+        return false;
+      })
+      .then(function(ok){if(wtResolvingSrc===pending)wtResolvingSrc=null;return ok});
+  }
+  return wtResolvingSrc;
+}
+function wtSlowConnection(){
+  var c=navigator.connection;
+  if(!c)return false;
+  return !!c.saveData||c.effectiveType==='2g'||c.effectiveType==='slow-2g';
+}
+function wtSchedulePreload(){
+  if(wtPreloadScheduled||wtSlowConnection())return; /* no background bytes on data-saver / 2G; tap still loads */
+  wtPreloadScheduled=true;
+  setTimeout(function(){
+    var idle=window.requestIdleCallback||function(cb){return setTimeout(cb,300)};
+    idle(function(){wtEnsureSrc('metadata')},{timeout:2000});
+  },1600);
+}
+function wtMaybeShowHint(){
+  if(!wtEntered||wtHintSeen()||wtOpen)return;
+  /* The hint sits above the tour overlay (z-index + pointer-events),
+     so it can show promptly and stays tappable during the tour. */
+  var h=$('wtHint');
+  if(!h)return;
+  h.hidden=false;h.classList.add('show');
+  if(wtHintHideTimer)clearTimeout(wtHintHideTimer);
+  wtHintHideTimer=setTimeout(function(){wtHideHint(false)},30000);
+}
+function wtScheduleHint(delay){
+  if(wtHintSeen())return;
+  if(wtHintTimer)clearTimeout(wtHintTimer);
+  wtHintTimer=setTimeout(wtMaybeShowHint,delay);
+}
+/* Enter/Skip (and re-entering after a FILM replay): reveal the pill,
+   schedule the idle preload and the one-time hint. */
+function wtOnEntered(){
+  wtEntered=true;
+  var pill=$('wtPill');
+  if(pill)pill.classList.add('show');
+  wtSchedulePreload();
+  wtScheduleHint(1400);
+}
+/* Splash replayed: pill and hint hide until the user enters again. */
+function wtOnSplashShown(){
+  var pill=$('wtPill');
+  if(pill)pill.classList.remove('show');
+  wtHideHint(false);
 }
 function wtPlay(){
   var v=wtVideoEl();if(!v)return;
+  v.muted=false;
+  v.volume=1;
+  if(v.ended){try{v.currentTime=0}catch(e){}}
   var p;
   try{p=v.play()}catch(e){p=null}
-  if(p&&p.catch)p.catch(function(){/* controls stay visible; user can press play */});
+  if(p&&p.catch)p.catch(function(){
+    if(v.error){wtShowError(true);return}
+    /* Async source resolution can outlive the tap's transient
+       activation on some browsers: offer an explicit tap. */
+    if(wtOpen&&v.paused)wtShowTapToPlay();
+  });
 }
 function wtOpenModal(){
   var m=$('wtModal');if(!m)return;
-  wtOpen=true;wtHideHint(true);
+  wtLastFocus=document.activeElement;
+  if(window.__fleetDestroyTour)window.__fleetDestroyTour(); /* end the tour first */
+  wtOpen=true;
+  wtHideHint(true);
+  wtShowError(false);
   m.hidden=false;
-  if(wtFailed){wtShowError(true)}
-  else{
-    wtShowError(false);wtEnsureSrc(true);
-    var v=wtVideoEl();
-    if(v&&v.readyState<3)$('wtLoading').hidden=false; /* incl. base64 fetch in flight */
-    wtPlay();
-  }
+  var v=wtVideoEl();
+  if(v&&v.readyState>=3)wtHideLoading();
+  else wtShowLoading('Loading walkthrough…',v&&v.getAttribute('src')?'Buffering':'');
+  wtEnsureSrc('auto').then(function(ok){
+    if(ok&&wtOpen)wtPlay();
+  });
   var c=$('wtClose');if(c){try{c.focus({preventScroll:true})}catch(e){c.focus()}}
 }
 function wtCloseModal(){
   var m=$('wtModal'),v=wtVideoEl();
   wtOpen=false;
   if(v&&!v.paused)v.pause();
+  wtHideLoading();
   if(m)m.hidden=true;
-  var b=$('watchBtn');if(b){try{b.focus({preventScroll:true})}catch(e){b.focus()}}
-}
-function wtScheduleLazyLoad(){
-  if(wtScheduled)return;wtScheduled=true;
-  /* one-time hint, delayed so it never fights the guided tour */
-  if(!wtHintSeen()){
-    setTimeout(function(){
-      var h=$('wtHint');
-      if(h&&!wtOpen&&!wtHintSeen()){
-        h.hidden=false;
-        setTimeout(function(){wtHideHint(false)},30000);
-      }
-    },6000);
-  }
-  var conn=navigator.connection||{};
-  var slow=conn.saveData||/(^|-)2g$/.test(conn.effectiveType||'');
-  if(slow)return; /* no background bytes on data-saver / 2G; tap still loads */
-  setTimeout(function(){
-    var idle=window.requestIdleCallback||function(cb){return setTimeout(cb,300)};
-    idle(function(){wtEnsureSrc(false)},{timeout:2000});
-  },1600);
+  var b=(wtLastFocus&&wtLastFocus.focus&&document.contains(wtLastFocus))?wtLastFocus:($('wtPill')||$('watchBtn'));
+  if(b){try{b.focus({preventScroll:true})}catch(e){b.focus()}}
 }
 (function wtWire(){
   var v=wtVideoEl();if(!v)return;
   $('watchBtn').addEventListener('click',wtOpenModal);
+  var pill=$('wtPill');
+  if(pill)pill.addEventListener('click',wtOpenModal);
   $('wtHintBtn').addEventListener('click',wtOpenModal);
   $('wtHintClose').addEventListener('click',function(){wtHideHint(true)});
   $('wtClose').addEventListener('click',wtCloseModal);
   $('wtBackdrop').addEventListener('click',wtCloseModal);
+  $('wtLoading').addEventListener('click',function(){if(wtTapToPlay)wtPlay()});
   document.addEventListener('keydown',function(e){
     if(wtOpen&&e.key==='Escape'){e.preventDefault();wtCloseModal()}
   });
   $('wtRetry').addEventListener('click',function(){
-    wtGen++; /* invalidate any in-flight base64 fetch */
-    wtIdx=0;wtFailed=false;wtShowError(false);
-    var vv=wtVideoEl();
-    wtSetPoster();
-    wtStarted=true;vv.preload='auto';
-    vv.src=WT_SOURCES[0]+'?retry='+Date.now();
-    vv.load();wtPlay();
+    wtLoadGeneration++; /* invalidate any in-flight base64 fetch */
+    if(wtSrcIsBlob&&wtResolvedSrc)URL.revokeObjectURL(wtResolvedSrc);
+    wtResolvedSrc=null;wtStrategyIndex=-1;wtSrcIsBlob=false;wtResolvingSrc=null;
+    v.removeAttribute('src');
+    wtShowError(false);
+    wtShowLoading('Loading walkthrough…');
+    wtEnsureSrc('auto').then(function(ok){if(ok&&wtOpen)wtPlay()});
   });
   v.addEventListener('error',function(){
-    if(!wtStarted)return;
-    if(wtIdx<WT_SOURCES.length-1){
-      wtIdx++; /* e.g. Muse preview has assets/, Pages has walkthrough.mp4 */
-      v.src=WT_SOURCES[wtIdx];v.load();
-      if(wtOpen)wtPlay();
-    }else if(wtIdx<2){
-      wtIdx=2; /* text-only host: decode walkthrough.mp4.b64 to a Blob */
-      wtLoadB64();
-    }else{
-      wtFail();
+    if(!v.getAttribute('src'))return;
+    if(wtStrategyIndex>=0&&wtStrategyIndex<WT_STRATEGIES-1){
+      /* Resolved but will not play (e.g. a missing file on this host):
+         fall through to the next strategy. */
+      if(wtSrcIsBlob&&wtResolvedSrc)URL.revokeObjectURL(wtResolvedSrc);
+      wtResolvedSrc=null;wtSrcIsBlob=false;
+      v.removeAttribute('src');
+      wtShowLoading('Loading walkthrough…','Trying another source');
+      wtEnsureSrc(wtOpen?'auto':'metadata')
+        .then(function(ok){if(ok&&wtOpen)wtPlay()});
+      return;
     }
+    if(wtOpen)wtShowError(true); /* background failure stays silent */
   },true);
-  v.addEventListener('waiting',function(){if(wtOpen)$('wtLoading').hidden=false});
-  v.addEventListener('loadstart',function(){if(wtOpen&&v.readyState<3)$('wtLoading').hidden=false});
-  ['canplay','playing','pause'].forEach(function(ev){
-    v.addEventListener(ev,function(){$('wtLoading').hidden=true;if(ev!=='pause')wtShowError(false)});
+  v.addEventListener('waiting',function(){
+    if(wtOpen&&v.readyState<3&&!wtTapToPlay)wtShowLoading('Loading walkthrough…','Buffering');
   });
+  v.addEventListener('loadstart',function(){
+    if(wtOpen&&v.readyState<3&&!wtTapToPlay)wtShowLoading('Loading walkthrough…','Buffering');
+  });
+  v.addEventListener('canplay',function(){wtShowError(false);wtHideLoading()});
+  v.addEventListener('playing',function(){wtShowError(false);wtHideLoading()});
+  v.addEventListener('pause',function(){if(!wtTapToPlay)wtHideLoading()});
   document.addEventListener('visibilitychange',function(){
     if(document.hidden&&wtOpen&&!v.paused)v.pause();
   });
@@ -8125,8 +8303,15 @@ function markTourSeen(){
 function tourStepPrep(tab){
   return function(){if(window.innerWidth<=980)setMobileTab(tab)};
 }
+var activeTour=null;
+/* The walkthrough pill/hint sit above the tour; tapping one ends the
+   tour first so the modal opens cleanly. */
+window.__fleetDestroyTour=function(){
+  if(activeTour){var d=activeTour;activeTour=null;try{d.destroy()}catch(e){}}
+};
 function startTour(){
   if(!window.driver||!window.driver.js||!window.driver.js.driver)return; /* fail gracefully */
+  if(activeTour)window.__fleetDestroyTour();
   var tour=window.driver.js.driver({
     animate:!reduced,
     allowClose:true,
@@ -8141,7 +8326,7 @@ function startTour(){
     nextBtnText:'NEXT',
     prevBtnText:'BACK',
     doneBtnText:'DONE',
-    onDestroyed:function(){markTourSeen()},
+    onDestroyed:function(){activeTour=null;markTourSeen();wtScheduleHint(700)},
     steps:[
       {element:'.kpis',
        popover:{title:'The fleet at a glance',side:'bottom',align:'start',
@@ -8157,21 +8342,23 @@ function startTour(){
          description:'Pause the simulation or speed it up to 4× here, and use the DUSK button to switch the district to evening operations. Replay this tour with TOUR, or these welcome slides with FILM.'}}
     ]
   });
+  activeTour=tour;
   tour.drive();
 }
 $('tourBtn').addEventListener('click',startTour);
 $('filmBtn').addEventListener('click',function(){
-  if(window.__splash)window.__splash.replay(function(){$('filmBtn').focus()});
+  wtOnSplashShown(); /* pill/hint hide while the welcome slides replay */
+  if(window.__splash)window.__splash.replay(function(){wtOnEntered();$('filmBtn').focus()});
 });
 if(window.__splash){
   window.__splash.dismiss(function(){
     enterApp(); /* user gesture: now create the WebGL context (or 2D) */
-    wtScheduleLazyLoad(); /* splash is past: idle-preload walkthrough */
+    wtOnEntered(); /* splash is past: show pill, idle-preload walkthrough */
     if(!tourSeen())setTimeout(startTour,reduced?60:380);
   });
 }else{
   enterApp();
-  wtScheduleLazyLoad();
+  wtOnEntered();
   if(!tourSeen())setTimeout(startTour,600);
 }
 })();
